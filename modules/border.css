@@ -3,32 +3,32 @@
 @-moz-document url("chrome://browser/content/browser.xhtml") {
 /* === OUTER BROWSER BORDER FIX === */
 /* Force zero border-radius on all possible browser container elements */
-:root,
-#main-window,
-#navigator-toolbox,
-#titlebar,
-#TabsToolbar,
-.browserContainer,
-#browser,
-#zen-tabbox-wrapper,
-#zen-appcontent-wrapper,
-body,
-body > hbox {
+:root:not([zen-little-window]),
+#main-window:not([zen-little-window]),
+:root:not([zen-little-window]) #navigator-toolbox,
+:root:not([zen-little-window]) #titlebar,
+:root:not([zen-little-window]) #TabsToolbar,
+:root:not([zen-little-window]) .browserContainer,
+:root:not([zen-little-window]) #browser,
+:root:not([zen-little-window]) #zen-tabbox-wrapper,
+:root:not([zen-little-window]) #zen-appcontent-wrapper,
+:root:not([zen-little-window]) body,
+:root:not([zen-little-window]) body > hbox {
     border-radius: 0px;
     border-radius: 0;
 }
 
 /* Specifically target the outermost window elements */
-window,
-#main-window,
-:root[sizemode="normal"],
-:root[sizemode="maximized"] {
+:root:not([zen-little-window]) window,
+#main-window:not([zen-little-window]),
+:root:not([zen-little-window])[sizemode="normal"],
+:root:not([zen-little-window])[sizemode="maximized"] {
     border-radius: 0px !important;
     border-radius: 0 !important;
 }
 
 /* Ensure the main browser area has sharp corners */
-#browser {
+:root:not([zen-little-window]) #browser {
     border-radius: 0px !important;
     -moz-appearance: none !important;
     appearance: none !important;
@@ -36,14 +36,14 @@ window,
     padding: 0px !important;
 }
 
-body > hbox {
+:root:not([zen-little-window]) body > hbox {
     border-radius: 0px !important;
     /* background: var(--na-color-bg) !important; */
 }
 
 /* ====== WINDOW BORDERS ====== */
 @media (-moz-pref("wireframe.window.border", "wireframe")){
-    :root[sizemode="maximized"] #browser::before {
+    :root:not([zen-little-window])[sizemode="maximized"] #browser::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -52,7 +52,7 @@ body > hbox {
         z-index: 9999;
     }
     
-    :root[sizemode="normal"] #browser::before {
+    :root:not([zen-little-window])[sizemode="normal"] #browser::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -65,7 +65,7 @@ body > hbox {
 }
 
 @media (-moz-pref("wireframe.window.border", "macos")){
-    :root[sizemode="normal"] #browser::before {
+    :root:not([zen-little-window])[sizemode="normal"] #browser::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -115,14 +115,14 @@ body > hbox {
     }
 }
 
-:root[sizemode="fullscreen"] #browser::before {
+:root:not([zen-little-window])[sizemode="fullscreen"] #browser::before {
     border: 0 !important;
     border-radius: 0px !important;
     outline: none !important;
     outline-offset: 0px !important;
 }
 
-:root[inDOMFullscreen="true"] #browser::before {
+:root:not([zen-little-window])[inDOMFullscreen="true"] #browser::before {
     border: 0 !important;
     border-radius: 0px !important;
     outline: none !important;
@@ -135,32 +135,13 @@ body > hbox {
    container list above plus --zen-webview-border-radius now own that, so the
    blanket reset is intentionally gone. */
 
-:root[sizemode="normal"] #zen-browser-background {
+:root:not([zen-little-window])[sizemode="normal"] #zen-browser-background {
     border-radius: var(--na-window-border-radius) !important;
     corner-shape: var(--wf-shape-window) !important;
 }
 
-/* window border on spit tabs */
-/* :root:has(#tabbrowser-tabpanels [zen-split]) .deck-selected {
-    border-radius: 0px !important;
-    border: 2px solid var(--na-color-border) !important;
-} */
-
-:root:has(#tabbrowser-tabpanels [zen-split]) #tabbrowser-tabpanels > * {
-    border-radius: 0 !important;
-}
-
-/* :root:has(#tabbrowser-tabpanels [zen-split]) .deck-selected {
-    border-radius: var(--na-window-border-radius) !important;
-} */
-
-:root:has(#tabbrowser-tabpanels [zen-split]) .browserSidebarContainer {
-    box-shadow: none !important;
-}
-
-:root:has(#tabbrowser-tabpanels [zen-split]) .browserSidebarContainer[is-zen-split="true"] {
-    margin: 0 0 !important;
-}
+/* Split-view grid spacing and pane radii are handled by Zen 1.26b+ using
+   --zen-webview-border-radius and --wf-shape-webview on .browserSidebarContainer. */
 
 /* content window border radius
    Zen 1.23 derives .browserSidebarContainer's radius from
@@ -172,7 +153,7 @@ body > hbox {
 /* ====== WEBVIEW BORDER ====== */
 @media not (-moz-pref("wireframe.webview.border")){
     /* content window border size on RIGHT side tabbar */
-    :root[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
+    :root:not([zen-little-window])[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
             [inDOMFullscreen="true"]
         )
         #zen-tabbox-wrapper {
@@ -180,7 +161,7 @@ body > hbox {
     }
 
     /* content window border size on LEFT side tabbar */
-    :root:not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
+    :root:not([zen-little-window]):not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
             [inDOMFullscreen="true"]
         )
         #zen-tabbox-wrapper {
@@ -190,7 +171,7 @@ body > hbox {
 
 @media (-moz-pref("wireframe.webview.border", "wireframe")){
     /* content window border size on RIGHT side tabbar */
-    :root[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
+    :root:not([zen-little-window])[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
             [inDOMFullscreen="true"]
         )
         #zen-tabbox-wrapper {
@@ -198,7 +179,7 @@ body > hbox {
     }
 
     /* content window border size on LEFT side tabbar */
-    :root:not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
+    :root:not([zen-little-window]):not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
             [inDOMFullscreen="true"]
         )
         #zen-tabbox-wrapper {
@@ -208,8 +189,7 @@ body > hbox {
 
 @media (-moz-pref("wireframe.webview.border", "macos")) {
 
-  :root:not([zen-compact-mode="true"]):not([inDOMFullscreen="true"])
-
+  :root:not([zen-little-window]):not([zen-compact-mode="true"]):not([inDOMFullscreen="true"])
   #zen-tabbox-wrapper::before {
       content: "";
       position: absolute;
@@ -263,7 +243,7 @@ body > hbox {
 } */
 
 /* content window + address bar */
-#zen-appcontent-wrapper {
+:root:not([zen-little-window]) #zen-appcontent-wrapper {
     /* background-color: var(--na-color-bg) !important; */
     border-radius: 0px !important;
     /*! margin: 0px !important; */
@@ -271,33 +251,33 @@ body > hbox {
 }
 
 /* window */
-#zen-tabbox-wrapper {
+:root:not([zen-little-window]) #zen-tabbox-wrapper {
     padding: 0px !important;
     /*! background-color: var(--na-color-bg) !important; */
     padding: 0px !important;
 }
 
 @media (-moz-pref("wireframe.tab-shadow.disabled")){
-    #zen-appcontent-wrapper{
+    :root:not([zen-little-window]) #zen-appcontent-wrapper{
         overflow: hidden !important;
     }
     
-    #zen-tabbox-wrapper{
+    :root:not([zen-little-window]) #zen-tabbox-wrapper{
         overflow: hidden !important;
     }
 }
 
 /* WEBVIEW BORDER RADIUS */
 
-#tabbrowser-tabbox,
-#tabbrowser-tabbox > *:not(:where(#zen-split-view-fake-browser, #zen-toast-container, #sidebar-box, #tabbrowser-tabpanels[zen-split-view="true"])) {
+:root:not([zen-little-window]) #tabbrowser-tabbox,
+:root:not([zen-little-window]) #tabbrowser-tabbox > *:not(:where(#zen-split-view-fake-browser, #zen-toast-container, #sidebar-box, #tabbrowser-tabpanels[zen-split-view="true"])) {
     margin: 0 !important;
     box-sizing: border-box !important;
     
     
 }
 
-:root[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
+:root:not([zen-little-window])[zen-right-side="true"]:not([zen-compact-mode="true"]):not(
         [inDOMFullscreen="true"]
     )
     #zen-tabbox-wrapper {
@@ -306,7 +286,7 @@ body > hbox {
     corner-shape: var(--wf-shape-webview) !important;
 }
 
-:root:not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
+:root:not([zen-little-window]):not([zen-right-side="true"]):not([zen-compact-mode="true"]):not(
         [inDOMFullscreen="true"]
     )
     #zen-tabbox-wrapper {
@@ -322,7 +302,7 @@ body > hbox {
    browser stack because it blocks WebRender layerization. The global
    `*:not(.no-squircles)` rule would otherwise hand the squircle back here, so
    picking Round in wireframe.webview.shape is what restores Zen's cheap clip. */
-:root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels .browserSidebarContainer {
+:root:not([zen-little-window]):not([inDOMFullscreen="true"]) #tabbrowser-tabpanels .browserSidebarContainer {
     corner-shape: var(--wf-shape-webview) !important;
 }
 
@@ -330,7 +310,7 @@ body > hbox {
    gone: .browserSidebarContainer now takes its radius from Zen's hook
    (--zen-webview-border-radius), so no per-layer overrides are needed. */
 
-:root[inDOMFullscreen="true"] {
+:root:not([zen-little-window])[inDOMFullscreen="true"] {
     #tabbrowser-tabpanels {
         border-radius: 0 !important;
     }
@@ -339,7 +319,7 @@ body > hbox {
 
 /* NO GAPS COMPACT MODE (DEFAULT) */
 
-:root[zen-single-toolbar="true"][zen-compact-mode="true"]:not([customizing]) {
+:root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not([customizing]) {
     /* Credits to CompTechGuy */
     #zen-appcontent-navbar-wrapper {
         min-height: 0.1px !important;
@@ -370,7 +350,7 @@ body > hbox {
 } */
 
 /* FIX : REMOVE NAVBAR CONTAINER WHEN EMPTY */
-:root[zen-single-toolbar="true"][zen-compact-mode="true"]:not(
+:root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not(
         [customizing]
     ):has(#PersonalToolbar[collapsed]) {
     @media (-moz-pref("zen.view.experimental-force-window-controls-left")) {
@@ -380,7 +360,7 @@ body > hbox {
     }
 }
 
-:root:not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not(
+:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not(
         [customizing]
     ) {
     /* Credits to CompTechGuy */
@@ -422,21 +402,21 @@ body > hbox {
     }
 }
 
-:root:not([zen-single-toolbar="true"])[zen-compact-mode="true"][sizemode="normal"] #browser,
-:root:not([zen-single-toolbar="true"])[zen-compact-mode="true"][sizemode="normal"] #main-window{
+:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"][sizemode="normal"] #browser,
+:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"][sizemode="normal"] #main-window{
   overflow: hidden !important;
   clip-path: inset(0 round var(--na-window-border-radius));
 }
 
 /* fix for corner bleeding in single toolbar compact mode */
-:root[zen-single-toolbar="true"][zen-compact-mode="true"][sizemode="normal"] #browser,
-:root[zen-single-toolbar="true"][zen-compact-mode="true"][sizemode="normal"] #main-window {
+:root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"][sizemode="normal"] #browser,
+:root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"][sizemode="normal"] #main-window {
     overflow: hidden !important;
     clip-path: inset(0 round var(--na-window-border-radius));
 }
 
 /* fix for rounded corners in maximised compact mode */
-:root:not([sizemode="normal"])[zen-compact-mode="true"]:not([customizing]){
+:root:not([zen-little-window]):not([sizemode="normal"])[zen-compact-mode="true"]:not([customizing]){
     #zen-tabbox-wrapper,
     #tabbrowser-tabbox,
     #tabbrowser-tabbox > #tabbrowser-tabpanels {
@@ -445,7 +425,7 @@ body > hbox {
 }
 
 /* BORDER FOR MULTI TOOLBAR TOP BAR */
-:root:not([zen-single-toolbar="true"])[zen-compact-mode="true"] {
+:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"] {
     @media not (-moz-pref("wireframe.urlbar.position.top")) {
         #zen-appcontent-navbar-wrapper {
             border-top: 2px solid var(--na-color-border) !important;
@@ -462,8 +442,9 @@ body > hbox {
 /* macos style border for essentials */
 @media (-moz-pref("wireframe.essen.borders", "macos-all")){
   /* Zen 1.23: [zen-essential] is on the tab itself, and .tab-background now
-     clips its own shadows -> draw the rim on .tab-stack instead. */
-  .tabbrowser-tab[zen-essential] .tab-stack::after{
+     clips its own shadows -> draw the rim on .tab-stack instead (and on the
+     container for Essential Split View groups so sub-tiles stay seamless). */
+  .zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-stack::after{
     position: absolute;
     inset: 2px;
     content: "";
@@ -482,10 +463,30 @@ body > hbox {
       /* --- outer structure ring / subtle glow --- */ 
       0 2px 3px rgba(0,0,0,0.12) !important;
   }
+
+  tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
+    position: relative;
+  }
+
+  tab-group[split-view-group][zen-essential="true"] > .tab-group-container::before {
+    position: absolute;
+    inset: 2px;
+    z-index: 2;
+    content: "";
+    pointer-events: none;
+    border-radius: var(--na-essen-border-radius) !important;
+    corner-shape: var(--wf-shape-essen) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.22),
+      inset 0 0 0 2px rgba(255,255,255,0.32),
+      inset 0 0 4px 1.5px rgba(0,0,0,0.08),
+      0 0 0 1px rgba(0,0,0,0.08),
+      0 2px 3px rgba(0,0,0,0.12) !important;
+  }
 }
 
 @media (-moz-pref("wireframe.essen.borders", "macos-active")){
-  .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-stack::after{
+  .zen-essentials-container > .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-stack::after{
     position: absolute;
     inset: 2px;
     content: "";
@@ -502,6 +503,26 @@ body > hbox {
       /* --- machined outer rim --- */ 
       0 0 0 1px rgba(0,0,0,0.08), 
       /* --- outer structure ring / subtle glow --- */ 
+      0 2px 3px rgba(0,0,0,0.12) !important;
+  }
+
+  tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
+    position: relative;
+  }
+
+  tab-group[split-view-group][zen-essential="true"][hasactivetab] > .tab-group-container::before {
+    position: absolute;
+    inset: 2px;
+    z-index: 2;
+    content: "";
+    pointer-events: none;
+    border-radius: var(--na-essen-border-radius) !important;
+    corner-shape: var(--wf-shape-essen) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.22),
+      inset 0 0 0 2px rgba(255,255,255,0.32),
+      inset 0 0 4px 1.5px rgba(0,0,0,0.08),
+      0 0 0 1px rgba(0,0,0,0.08),
       0 2px 3px rgba(0,0,0,0.12) !important;
   }
 }
@@ -554,8 +575,10 @@ body > hbox {
 /* Pill rims follow the pill background (placed after the rim rules so the
    oversized radius wins the specificity ties) */
 @media (-moz-pref("wireframe.essen.shape", "pill")) {
-  .tabbrowser-tab[zen-essential] .tab-stack::after,
-  .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-stack::after {
+  .zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-stack::after,
+  .zen-essentials-container > .tabbrowser-tab[zen-essential]:is([selected], [visuallyselected]) .tab-stack::after,
+  tab-group[split-view-group][zen-essential="true"] > .tab-group-container::before,
+  tab-group[split-view-group][zen-essential="true"][hasactivetab] > .tab-group-container::before {
     border-radius: 999px !important;
   }
 }
@@ -575,11 +598,11 @@ body > hbox {
 /* === NO GAPS === */
 
 @media (-moz-pref("wireframe.nogaps.enabled")){
-    :root[zen-single-toolbar="true"]{
+    :root:not([zen-little-window])[zen-single-toolbar="true"]{
         --zen-element-separation: 0px !important;
     }
     
-    :root[zen-single-toolbar="true"]:not([zen-right-side="true"]):not([zen-compact-mode="true"]){
+    :root:not([zen-little-window])[zen-single-toolbar="true"]:not([zen-right-side="true"]):not([zen-compact-mode="true"]){
         #zen-tabbox-wrapper,
         #tabbrowser-tabbox,
         #tabbrowser-tabpanels,
@@ -599,7 +622,7 @@ body > hbox {
         }
     }
     
-    :root[zen-single-toolbar="true"][zen-right-side="true"]:not([zen-compact-mode="true"]){
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-right-side="true"]:not([zen-compact-mode="true"]){
         #zen-tabbox-wrapper,
         #tabbrowser-tabbox,
         #tabbrowser-tabpanels,
@@ -623,7 +646,7 @@ body > hbox {
 
 
 /* fix for transparent blank page (glance keeps Zen's loading background) */
-.browserStack:not(:is(.zen-glance-overlay, #zen-glance-detached) *) {
+:root:not([zen-little-window]) .browserStack:not(:is(.zen-glance-overlay, #zen-glance-detached) *) {
     browser {
         background-color: transparent !important;
     }
@@ -632,14 +655,14 @@ body > hbox {
 /* ====== PREVIOUS/NEXT ANIMATION ====== */
 
 /* Always animate back and forth */
-browser {
+:root:not([zen-little-window]) browser {
   @media (-moz-pref("wireframe.trackpad.animation")) {
     transition: transform 0.33s ease, scale 0.33s ease, border-radius 0.33s ease !important;
   }
 }
 
 /* Previous animation */
-.browserStack:has(
+:root:not([zen-little-window]) .browserStack:has(
     #historySwipeAnimationPreviousArrow:not([style="translate: none;"])
 ) browser {
   @media (-moz-pref("wireframe.trackpad.animation")) {
@@ -650,7 +673,7 @@ browser {
 }
 
 /* Next animation */
-.browserStack:has(
+:root:not([zen-little-window]) .browserStack:has(
     #historySwipeAnimationNextArrow:not([style="translate: none;"])
 ) browser {
   @media (-moz-pref("wireframe.trackpad.animation")) {

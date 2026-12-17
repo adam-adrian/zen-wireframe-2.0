@@ -5,8 +5,9 @@
 /* Zen 1.23 no longer writes zen-floating-urlbar="false"; the attribute is "true" while
    floating and absent otherwise. Anchored on #urlbar-container so opening the urlbar
    doesn't restyle the whole sidebar. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 @media not (-moz-pref("zen.urlbar.behavior", "float")) {
-#navigator-toolbox #urlbar-container:has(#urlbar:not([zen-floating-urlbar="true"])){
+:root:not([zen-little-window]) #navigator-toolbox #urlbar-container:has(#urlbar:not([zen-floating-urlbar="true"]):not([zen-inline-urlbar])){
   
   /* single-toolbar */
   /* style - full, normal */
@@ -206,6 +207,7 @@
       }
     }
   }
+}
 }
 
 /* opening animation for the floating URL bar */

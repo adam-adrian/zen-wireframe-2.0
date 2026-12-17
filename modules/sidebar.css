@@ -1,23 +1,24 @@
 /* === SIDEBAR === */
 
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 /* === SIDEBAR - SINGLE TOOLBAR === */
 
-#titlebar:before{
+:root:not([zen-little-window]) #titlebar:before{
   border-radius: var(--na-user-border-radius) !important;
   corner-shape: var(--wf-shape-panel) !important;
 }
 
-#titlebar{
+:root:not([zen-little-window]) #titlebar{
   border-radius: var(--na-user-border-radius) !important;
   corner-shape: var(--wf-shape-panel) !important;
 }
 
-.zen-toolbar-background {
+:root:not([zen-little-window]) .zen-toolbar-background {
   border-radius: var(--na-user-border-radius) !important;
 }
 
 
-.zen-toolbar-background {
+:root:not([zen-little-window]) .zen-toolbar-background {
   &, &::before, &::after {
     border-radius: var(--na-user-border-radius) !important;
     corner-shape: var(--wf-shape-panel) !important;
@@ -26,7 +27,7 @@
 
 
 @media not (-moz-pref("zen.view.experimental-force-window-controls-left")){
-  :root:not([zen-right-side])[zen-sidebar-expanded="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
+  :root:not([zen-little-window]):not([zen-right-side])[zen-sidebar-expanded="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
     margin-left: 16px !important;
   }
 }
@@ -34,11 +35,11 @@
 /* === Border between sidebar and webview for nogaps mod */
 @media (-moz-pref("wireframe.nogaps.enabled")){
     @media (-moz-pref("wireframe.nogaps.border.enabled")){
-        :root:not([zen-right-side],[zen-compact-mode="true"])[zen-sidebar-expanded="true"] #zen-sidebar-splitter {
+        :root:not([zen-little-window]):not([zen-right-side],[zen-compact-mode="true"])[zen-sidebar-expanded="true"] #zen-sidebar-splitter {
           border-right: 2px solid var(--na-color-border) !important;
         }
 
-        :root:not([zen-compact-mode="true"])[zen-right-side][zen-sidebar-expanded="true"] #zen-sidebar-splitter {
+        :root:not([zen-little-window]):not([zen-compact-mode="true"])[zen-right-side][zen-sidebar-expanded="true"] #zen-sidebar-splitter {
           border-left: 2px solid var(--na-color-border) !important;
         }
     }
@@ -47,7 +48,7 @@
 
 @media (-moz-pref("zen.view.use-single-toolbar")) {
   @media not (-moz-pref("wireframe.urlbar.position.top")){
-    #zen-appcontent-navbar-wrapper::before {
+    :root:not([zen-little-window]) #zen-appcontent-navbar-wrapper::before {
       content: "";
       position: absolute;
       left: 0;
@@ -66,28 +67,28 @@
 
     /* auto hide top sidebar toolbar ALONG WITH menu button */
   @media (-moz-pref("wireframe.toolbar.hide")){
-    #zen-sidebar-top-buttons>#zen-sidebar-top-buttons-customization-target>* {
+    :root:not([zen-little-window]) #zen-sidebar-top-buttons>#zen-sidebar-top-buttons-customization-target>* {
       opacity: 0 !important;
       transition: opacity var(--na-anim-duration) normal !important;
     }
     
-    #nav-bar-overflow-button{
+    :root:not([zen-little-window]) #nav-bar-overflow-button{
       opacity: 0 !important;
       transition: opacity var(--na-anim-duration) normal !important;
     }
 
-    :has(#zen-sidebar-top-buttons:hover) #zen-sidebar-top-buttons-customization-target>* {
+    :root:not([zen-little-window]):has(#zen-sidebar-top-buttons:hover) #zen-sidebar-top-buttons-customization-target>* {
       opacity: 1 !important;
     }
     
-    :has(#zen-sidebar-top-buttons:hover) #nav-bar-overflow-button{
+    :root:not([zen-little-window]):has(#zen-sidebar-top-buttons:hover) #nav-bar-overflow-button{
       opacity: 1 !important;
     }
   }
 
     /* move sidebar navbar to bottom */
 
-    :root[zen-compact-mode="true"] {
+    :root:not([zen-little-window])[zen-compact-mode="true"] {
       /* sidebar margin on single-toolbar mode */
       #nav-bar {
         margin-bottom: 4px !important;
@@ -101,10 +102,10 @@
 
 /* === SIDEBAR - MULTIPLE TOOLBAR === */
 
-  #tabbrowser-tabs,
-  #TabsToolbar,
-  #titlebar,
-  #TabsToolbar-customization-target {
+  :root:not([zen-little-window]) #tabbrowser-tabs,
+  :root:not([zen-little-window]) #TabsToolbar,
+  :root:not([zen-little-window]) #titlebar,
+  :root:not([zen-little-window]) #TabsToolbar-customization-target {
     flex-direction: column;
     height: 100%;
     margin-bottom: 2px !important; /* to match bottombar */
@@ -116,12 +117,12 @@
   }
 } */
 
-:root:not([zen-sidebar-expanded="true"]):not([zen-compact-mode="true"]) #navigator-toolbox {
+:root:not([zen-little-window]):not([zen-sidebar-expanded="true"]):not([zen-compact-mode="true"]) #navigator-toolbox {
  min-width: 50px !important;
 }
 
 
-:root[zen-compact-mode="true"]:not([zen-sidebar-expanded="true"]) #navigator-toolbox {
+:root:not([zen-little-window])[zen-compact-mode="true"]:not([zen-sidebar-expanded="true"]) #navigator-toolbox {
   min-width: 90px !important;
 }
 
@@ -129,43 +130,43 @@
 
 /* ==== COMPACT SIDEBAR - MULTI-TOOLBAR ==== */
 
-:root:not([zen-sidebar-expanded="true"]) #zen-sidebar-top-buttons {
+:root:not([zen-little-window]):not([zen-sidebar-expanded="true"]) #zen-sidebar-top-buttons {
   margin-bottom: 6px !important;
 }
 
 @media not (-moz-pref("wireframe.urlbar.position.top")){
-  :root:not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
     height: calc(100% - 56px) !important;
     margin-top: 0 !important;
     top: 20px !important;
   }
-  :root:not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     height: calc(100% - 20px) !important;
   }
   
-  :root:not([zen-single-toolbar="true"]):not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"]):not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     margin-left: 20px !important;
   }
   
-  :root:not([zen-single-toolbar="true"])[zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     margin-right: 20px !important;
   }
 }
 
 @media (-moz-pref("wireframe.urlbar.position.top")){
-  :root:not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
     height: calc(100% - 56px) !important;
     margin-top: 0 !important;
   }
-  :root:not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     height: calc(100% - 20px) !important;
   }
   
-  :root:not([zen-single-toolbar="true"]):not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"]):not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     margin-left: 20px !important;
   }
   
-  :root:not([zen-single-toolbar="true"])[zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
     margin-right: 20px !important;
   }
 }
@@ -181,39 +182,39 @@
 
 @media(-moz-pref("wireframe.floating-compact-sidebar.enabled")){
   @media not (-moz-pref("wireframe.urlbar.position.top")){
-    :root[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
       height: calc(100% - 24px) !important;
       margin-top: 0 !important;
       top: 22px !important;
     }
-    :root[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       height: calc(100% - 20px) !important;
     }
 
-    :root[zen-single-toolbar="true"]:not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"]:not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       margin-left: 20px !important;
     }
 
-    :root[zen-single-toolbar="true"][zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       margin-right: 20px !important;
     }
   }
 
   @media (-moz-pref("wireframe.urlbar.position.top")){
-    :root[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #navigator-toolbox{
       height: calc(100% - 24px) !important;
       margin-top: 0 !important;
       top: 22px !important;
     }
-    :root[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       height: calc(100% - 20px) !important;
     }
 
-    :root[zen-single-toolbar="true"]:not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"]:not([zen-right-side])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       margin-left: 20px !important;
     }
 
-    :root[zen-single-toolbar="true"][zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       margin-right: 20px !important;
     }
   }
@@ -232,14 +233,14 @@
     corner-shape: var(--wf-shape-tab) !important;
   }
 
-  :root[zen-single-toolbar="true"][zen-compact-mode="true"][zen-sidebar-expanded="true"][zen-right-side]:not([zen-compact-animating]) #zen-dragover-background {
+  :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"][zen-sidebar-expanded="true"][zen-right-side]:not([zen-compact-animating]) #zen-dragover-background {
     left: 10px !important;
     right: 30px !important;
   }
 }
 
 /* expanded floating sidebar */
-:root[zen-sidebar-expanded="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
+:root:not([zen-little-window])[zen-sidebar-expanded="true"][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
   padding: 10px !important;
   border-radius: var(--na-user-border-radius) !important;
 }
@@ -247,22 +248,15 @@
 /* Hide tabbar when there are no active tabs */
 /* Credits to ivaon */
 @media (-moz-pref("wireframe.compact-sidebar.hide")){
-  :root[zen-compact-mode="true"] {
-    @media -moz-pref('zen.view.compact.hide-tabbar') or -moz-pref('zen.view.use-single-toolbar') {
-      &:not([zen-compact-animating]) {
-        #navigator-toolbox[zen-has-empty-tab] {
-          left: calc(-1 * var(--actual-zen-sidebar-width) + var(--zen-element-separation) / 2 + 1px) !important;
-          :root[zen-right-side='true'] & {
-            right: calc(-1 * var(--actual-zen-sidebar-width) + var(--zen-element-separation) / 2 + 1px) !important;
-            left: auto !important;
-          }
-          &[zen-has-hover="true"] {
-            left: calc(var(--zen-compact-float)/-2) !important;
-            :root[zen-right-side='true'] & {
-              right: calc(var(--zen-compact-float)/-2) !important;
-              left: auto !important;
-            }
-          }
+  :root[zen-compact-mode="true"]:not([zen-little-window]):not([zen-compact-animating]):not([zen-renaming-tab="true"]) {
+    @media -moz-pref("zen.view.compact.hide-tabbar") or -moz-pref("zen.view.use-single-toolbar") {
+      #navigator-toolbox[zen-has-empty-tab]:not([animate="true"]):not(
+        [zen-has-hover], [zen-user-show], [flash-popup], [has-popup-menu], [movingtab], [zen-compact-mode-active]
+      ) {
+        translate: var(--zen-compact-hidden-translate) !important;
+
+        & #titlebar {
+          visibility: hidden !important;
         }
       }
     }
@@ -271,7 +265,7 @@
 
 /* === COLLAPSED COMPACT === */
 
-:root[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
+:root:not([zen-little-window])[zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar {
   padding: 10px !important;
   border-radius: var(--na-user-border-radius) !important;
 }
@@ -279,7 +273,7 @@
 
 /* === SIDEBAR CONTENT === */
 
-#titlebar {
+:root:not([zen-little-window]) #titlebar {
   /*! background: var(--na-color-bg) !important; */
 /*   padding-inline: 0px !important; */
   padding-bottom: 3px !important;
@@ -434,11 +428,11 @@
 /* === Changed new tab label === */
 
 @media (-moz-pref("wireframe.new-tab.label")){
-  #tabs-newtab-button .toolbarbutton-text::before {
+  #tabs-newtab-button:not([zen-paste-and-search]) .toolbarbutton-text::before {
     content: "Where to?"; 
   }
 
-  #tabs-newtab-button[in-urlbar="true"] .toolbarbutton-text::before {
+  #tabs-newtab-button[in-urlbar="true"]:not([zen-paste-and-search]) .toolbarbutton-text::before {
     content: "okay, spill"; 
   }
 }
@@ -447,7 +441,7 @@
 
 @media (-moz-pref("wireframe.new-tab.reveal.animation")){
   /* Base hidden state */
-  #tabs-newtab-button:not([in-urlbar="true"]) .toolbarbutton-text {
+  #tabs-newtab-button:not([in-urlbar="true"]):not([zen-paste-and-search]) .toolbarbutton-text {
     opacity: 0 !important;
     visibility: collapse !important;
     max-width: 0;
@@ -456,35 +450,26 @@
   }
 
   /* Hover reveal */
-  #tabs-newtab-button:not([in-urlbar="true"]):hover .toolbarbutton-text {
+  #tabs-newtab-button:not([in-urlbar="true"]):not([zen-paste-and-search]):hover .toolbarbutton-text {
     opacity: 1 !important;
     visibility: visible !important;
     max-width: 100px;
   }
 
-  /* Slide icon left on hover */
-  #tabs-newtab-button:not([in-urlbar="true"]) .toolbarbutton-icon {
-    transition: transform .25s ease;
-  }
-
-  #tabs-newtab-button:not([in-urlbar="true"]):hover .toolbarbutton-icon {
-    transform: translateX(-6px);
-  }
-
-  #tabs-newtab-button:not([in-urlbar="true"]) .toolbarbutton-icon {
+  #tabs-newtab-button:not([in-urlbar="true"]):not([zen-paste-and-search]) .toolbarbutton-icon {
     transition: transform .25s cubic-bezier(.25, .1, .25, 1);
     transform-origin: center;
   }
 
   /* Hover: slide + rotate */
-  #tabs-newtab-button:not([in-urlbar="true"]):hover .toolbarbutton-icon {
+  #tabs-newtab-button:not([in-urlbar="true"]):not([zen-paste-and-search]):hover .toolbarbutton-icon {
     transform: translateX(-6px) rotate(180deg);
   }
 }
 
 /* sidebar border */
 
-:root[zen-compact-mode="true"] #titlebar {
+:root:not([zen-little-window])[zen-compact-mode="true"] #titlebar {
   outline: none !important;
   border: 1px solid var(--na-color-border) !important;
   border-color: var(--toolbox-textcolor) !important;
@@ -493,11 +478,11 @@
 /* === macos border for compact sidebar === */
 
 @media (-moz-pref("wireframe.macos.border")){
-  :root[zen-compact-mode="true"] #titlebar{
+  :root:not([zen-little-window])[zen-compact-mode="true"] #titlebar{
     border: none !important;
   }
   
-  :root[zen-compact-mode="true"] #titlebar::before{
+  :root:not([zen-little-window])[zen-compact-mode="true"] #titlebar::before{
     box-shadow: 
       /* --- corner mask: prevents edge halo bleeding --- */ 
       inset 0 0 0 1px rgba(255,255,255,0.22), 
@@ -623,20 +608,20 @@
   corner-shape: var(--wf-shape-tab) !important;
 }
 
-/* Border radius for folder (normal and pinned) and tab-group (ATG folder-look) */
+/* Border radius for folder (normal and pinned) and non-essential tab-group */
 zen-folder,
 zen-folder > .tab-group-label-container,
 zen-folder > .tab-group-label-container::before,
 zen-folder > .tab-group-label-container::after,
 zen-folder > .tab-group-container,
-tab-group,
-tab-group .tab-group-label-container,
-tab-group .tab-group-label-container::before,
-tab-group .tab-group-label-container::after,
-tab-group > .tab-group-container,
-#tabbrowser-tabs tab-group .tab-group-label-container,
-#tabbrowser-tabs tab-group:not([split-view-group]) > .tab-group-label-container::before,
-tab-group[atg-folder-look]:not([split-view-group]) > .tab-group-label-container::before {
+tab-group:not([zen-essential]),
+tab-group:not([zen-essential]) .tab-group-label-container,
+tab-group:not([zen-essential]) .tab-group-label-container::before,
+tab-group:not([zen-essential]) .tab-group-label-container::after,
+tab-group:not([zen-essential]) > .tab-group-container,
+#tabbrowser-tabs tab-group:not([zen-essential]) .tab-group-label-container,
+#tabbrowser-tabs tab-group:not([split-view-group]):not([zen-essential]) > .tab-group-label-container::before,
+tab-group[atg-folder-look]:not([split-view-group]):not([zen-essential]) > .tab-group-label-container::before {
   border-radius: var(--na-tab-border-radius) !important;
   corner-shape: var(--wf-shape-tab) !important;
 }
@@ -655,18 +640,33 @@ tab-group[atg-folder-look]:not([split-view-group]) > .tab-group-label-container:
 }
 
 
-/* Border radius of essentials (Zen 1.23: [zen-essential] sits on the tab itself) */
-.tabbrowser-tab[zen-essential] .tab-background,
-.tabbrowser-tab[zen-essential] .tab-background::before,
-.tabbrowser-tab[zen-essential] .tab-background::after {
+/* Border radius of essentials (Zen 1.23: [zen-essential] sits on the tab itself;
+   exclude sub-tiles inside Essential Split View so they stay flush in their group). */
+.zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background,
+.zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background::before,
+.zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background::after {
   border-radius: var(--na-essen-border-radius) !important;
   corner-shape: var(--wf-shape-essen) !important;
 }
 
 /* Shape only: the tab element and its rim have no radius of ours to set */
-.tabbrowser-tab[zen-essential],
-.tabbrowser-tab[zen-essential] .tab-stack::after {
+.zen-essentials-container > .tabbrowser-tab[zen-essential],
+.zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-stack::after {
   corner-shape: var(--wf-shape-essen) !important;
+}
+
+/* Essential Split View (Zen 1.28t): container owns radius/shape, sub-tiles stay square */
+tab-group[split-view-group][zen-essential="true"] {
+  --zen-essential-tile-radius: var(--na-essen-border-radius);
+}
+
+tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
+  border-radius: var(--na-essen-border-radius) !important;
+  corner-shape: var(--wf-shape-essen) !important;
+}
+
+tab-group[split-view-group][zen-essential="true"] .tab-background {
+  border-radius: 0 !important;
 }
 
 /* Pill shapes (round + oversized radius = true pill regardless of size) */
@@ -725,31 +725,29 @@ tab-group[atg-folder-look]:not([split-view-group]) > .tab-group-label-container:
  */
 /* === TRANSPARENT COMPACT SIDEBAR === */
 @media (-moz-pref("wireframe.compact.sidebar.transparent")) {
+  /* Single-pass frosted glass on the toolbar background itself so Zen's native
+     acrylic-sidebar doesn't stack a second blur or collide with ::before fade layers. */
+  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background {
+    background: color-mix(
+      in srgb,
+      var(--zen-primary-color) 18%,
+      light-dark(rgba(255, 255, 255, 0.28), rgba(20, 20, 24, 0.28))
+    ) !important;
+    backdrop-filter: blur(24px) saturate(140%) brightness(1.1) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(140%) brightness(1.1) !important;
+    opacity: 1 !important;
+  }
 
-  /* blur layer moved to actual background container */
-  :root[zen-compact-mode="true"] #zen-toolbar-background::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    pointer-events: none !important;
-
-    backdrop-filter: blur(24px) brightness(1.15) !important;
-    -webkit-backdrop-filter: blur(24px) brightness(1.15) !important;
-
-    /* required for backdrop-filter to render properly */
-    background: rgba(255, 255, 255, 0.04) !important;
+  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::before,
+  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::after {
+    background: transparent !important;
+    outline: none !important;
   }
 
   /* keep UI elements above blur */
-  :root[zen-compact-mode="true"] #zen-sidebar-top-buttons {
+  :root[zen-compact-mode="true"]:not([zen-little-window]) #zen-sidebar-top-buttons {
     position: relative !important;
     z-index: 1 !important;
-  }
-
-  /* remove conflicting background that was killing blur */
-  :root[zen-compact-mode="true"] .zen-toolbar-background {
-    background: transparent !important;
-    opacity: 1 !important;
   }
 }
 
@@ -794,3 +792,4 @@ tab-group[atg-folder-look]:not([split-view-group]) > .tab-group-label-container:
 /* Tab / essentials radius is derived in variables.css from
    --zen-border-radius × --wf-radius-scale (Zen-like dynamic radius system).
    (Old per-element px prefs were removed in the 1.23 rework.) */
+}

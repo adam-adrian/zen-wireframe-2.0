@@ -158,14 +158,14 @@
 /* === TAB SWITCHING ANIMATIONS === */
 
 @media (-moz-pref("wireframe.tab-switch.animation","Vertical Veil")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0 !important;
     mask-image: linear-gradient(to bottom, transparent 0%, black 60%);
     transform: translateY(12px) !important;
     transition: none !important;
   }
 
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1 !important;
     mask-image: none;
     transform: translateY(0) !important;
@@ -176,14 +176,14 @@
 }
 
 @media (-moz-pref("wireframe.tab-switch.animation","Clean Sever")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0;
     transform: translateX(32px) scale(1.04);
     filter: contrast(140%) saturate(0%);
     transition: none !important;
   }
 
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1;
     transform: translateX(0) scale(1);
     filter: none;
@@ -196,14 +196,14 @@
 }
 
 @media(-moz-pref("wireframe.tab-switch.animation","Blurry Dreams")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0 !important;
     filter: blur(10px) saturate(0.8);
     transform: translateX(-10px) scale(0.98);
     transition: none !important;
   }
 
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1 !important;
     filter: blur(0px) saturate(1);
     transform: translateX(0) scale(1);
@@ -214,13 +214,13 @@
 }
 
 @media (-moz-pref("wireframe.tab-switch.animation","Prism Shatter")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0;
     transform: scale(1.07) translateY(-6px);
     filter: brightness(140%) saturate(1.3);
     transition: none !important;
   }
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1;
     transform: scale(1) translateY(0);
     filter: none;
@@ -231,13 +231,13 @@
 }
 
 @media (-moz-pref("wireframe.tab-switch.animation","Hard Cut")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0;
     filter: brightness(60%) contrast(200%);
     transform: translateY(-4px) scale(.98);
     transition: none !important;
   }
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1;
     filter: none;
     transform: translateY(0) scale(1);
@@ -248,13 +248,13 @@
 }
 
 @media (-moz-pref("wireframe.tab-switch.animation","Monolith Slide")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: 0;
     transform: translateX(-20px) scale(1.02);
     filter: grayscale(100%) contrast(140%);
     transition: none !important;
   }
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1;
     transform: translateX(0) scale(1);
     filter: none;
@@ -265,13 +265,13 @@
 }
 
 @media (-moz-pref("wireframe.tab-switch.animation","Film Dissolve")){
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer:not(.zen-glance-background) {
     opacity: .6 !important;
     filter: blur(2px) contrast(.8) !important;
     transition: none !important;
   }
 
-  #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
+  :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1 !important;
     filter: blur(0) contrast(1) !important;
     transition: opacity .25s ease,
@@ -298,11 +298,15 @@
 /* Credits to Tanay-Kar */
 
 @media (-moz-pref("wireframe.tab-loading.animation", "loadbar")){
-  @-moz-document url-prefix("chrome:") {
-    .browserSidebarContainer.deck-selected::before {
+  @-moz-document url("chrome://browser/content/browser.xhtml") {
+    :root:not([zen-little-window]) #zen-loading-progress-bar {
+      display: none !important;
+    }
+
+    :root:not([zen-little-window]) .browserSidebarContainer.deck-selected::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: var(--zen-browser-toolbar-inset, 0px);
       left: 0;
       height: 3px;
       width: var(--bar-pcent, 0%);
@@ -329,7 +333,7 @@
     }
 
     /* When active (progress happening) */
-    :root[wireframe-tab-busy] .browserSidebarContainer.deck-selected::before {
+    :root:not([zen-little-window])[wireframe-tab-busy] .browserSidebarContainer.deck-selected::before {
       opacity: 1;
     }
 
@@ -345,7 +349,7 @@
     }
 
       @media (-moz-pref("zen.view.compact.hide-toolbar")) {
-      :root:not([zen-single-toolbar='true'])[zen-compact-mode='true'] {
+      :root:not([zen-little-window]):not([zen-single-toolbar='true'])[zen-compact-mode='true'] {
         &:has(#zen-appcontent-navbar-wrapper[zen-has-hover]),
         &:has(#zen-appcontent-navbar-wrapper[zen-user-show]),
         &:has(#zen-appcontent-navbar-wrapper[has-popup-menu]),
@@ -356,7 +360,7 @@
               :not(.zen-compact-mode-ignore)
         ) {
           .browserSidebarContainer.deck-selected::before {
-            top: 39px !important;
+            top: calc(39px + var(--zen-browser-toolbar-inset, 0px)) !important;
           }
         }
       }
@@ -385,11 +389,15 @@
 
 /* === COMBINED TAB LOADING ANIMATIONS === */
 @media (-moz-pref("wireframe.tab-loading.animation", "both")){
-  @-moz-document url-prefix("chrome:") {
-    .browserSidebarContainer.deck-selected::before {
+  @-moz-document url("chrome://browser/content/browser.xhtml") {
+    :root:not([zen-little-window]) #zen-loading-progress-bar {
+      display: none !important;
+    }
+
+    :root:not([zen-little-window]) .browserSidebarContainer.deck-selected::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: var(--zen-browser-toolbar-inset, 0px);
       left: 0;
       height: 3px;
       width: var(--bar-pcent, 0%);
@@ -416,7 +424,7 @@
     }
 
     /* When active (progress happening) */
-    :root[wireframe-tab-busy] .browserSidebarContainer.deck-selected::before {
+    :root:not([zen-little-window])[wireframe-tab-busy] .browserSidebarContainer.deck-selected::before {
       opacity: 1;
     }
 
@@ -432,7 +440,7 @@
     }
 
       @media (-moz-pref("zen.view.compact.hide-toolbar")) {
-      :root:not([zen-single-toolbar='true'])[zen-compact-mode='true'] {
+      :root:not([zen-little-window]):not([zen-single-toolbar='true'])[zen-compact-mode='true'] {
         &:has(#zen-appcontent-navbar-wrapper[zen-has-hover]),
         &:has(#zen-appcontent-navbar-wrapper[zen-user-show]),
         &:has(#zen-appcontent-navbar-wrapper[has-popup-menu]),
@@ -443,7 +451,7 @@
               :not(.zen-compact-mode-ignore)
         ) {
           .browserSidebarContainer.deck-selected::before {
-            top: 39px !important;
+            top: calc(39px + var(--zen-browser-toolbar-inset, 0px)) !important;
           }
         }
       }

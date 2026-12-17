@@ -155,8 +155,8 @@
         --wf-pip-saturation: 1;
         --wf-pip-contrast: 1;
         
-        --toolbarbutton-hover-background: var(--wf-pip-control-hover);
-        --toolbarbutton-active-background: var(--wf-pip-control-active);
+        --toolbarbutton-background-color-hover: var(--wf-pip-control-hover);
+        --toolbarbutton-background-color-active: var(--wf-pip-control-active);
       }
   
       @keyframes pip-fadein-html {
@@ -319,7 +319,7 @@
             margin: 0 !important;
   
             /*noinspection CssInvalidFunction*/
-            #scrubber::-moz-range-progress {
+            &::-moz-range-progress {
               background: var(--wf-pip-text) !important;
             }
   
@@ -346,7 +346,7 @@
           }
   
           /*noinspection CssInvalidFunction*/
-          button {
+          button.control-button {
             opacity: 1 !important;
             position: relative;
             padding: 6px !important;
@@ -369,11 +369,11 @@
   
             &:not([disabled]) {
               &:hover {
-                background-color: var(--toolbarbutton-hover-background) !important;
+                background-color: var(--wf-pip-control-hover) !important;
               }
   
               &:active {
-                background-color: var(--toolbarbutton-active-background) !important;
+                background-color: var(--wf-pip-control-active) !important;
               }
             }
   
@@ -443,10 +443,14 @@
           }
         }
   
-        #settings {
+        #settings,
+        #playbackRateSettings {
           bottom: 80px !important;
           right: 0 !important;
           display: block !important;
+          color: var(--wf-pip-text) !important;
+          --settings-panel-text-color: var(--wf-pip-text);
+          --settings-panel-background-color: var(--wf-pip-control-bg);
           transition: opacity 0.3s ease, bottom 0.3s ease !important;
   
           .arrow {
@@ -454,55 +458,64 @@
           }
   
           /*noinspection CssInvalidFunction*/
-          label, legend {
+          moz-toggle,
+          moz-radio-group,
+          moz-radio,
+          label,
+          legend,
+          .playback-rate-header,
+          #playback-rate-value {
             font-family: system-ui !important;
             color: var(--wf-pip-text) !important;
           }
   
           /*noinspection CssInvalidFunction*/
-          .slider {
-            background-color: var(--wf-pip-control-hover) !important;
-            outline: 1px solid var(--wf-pip-border) !important;
-  
-            /*noinspection CssInvalidFunction*/
-            &::before {
-              background-color: var(--wf-pip-border) !important;
-            }
-          }
-  
-          input {
-            /*noinspection CssInvalidFunction*/
-            &:checked {
-              border-color: var(--wf-pip-border) !important;
-            }
-  
-            /*noinspection CssInvalidFunction*/
-            &:checked + .slider {
-              background-color: var(--wf-pip-text) !important;
-              outline-color: var(--wf-pip-border) !important;
-  
-              &::before {
-                background-color: var(--wf-pip-bg) !important;
-              }
-            }
-          }
-  
-          /*noinspection CssInvalidFunction*/
-          & > .panel-fieldset {
+          & > .panel-controls-box {
             background-color: var(--wf-pip-control-bg) !important;
             backdrop-filter: saturate(var(--wf-pip-saturation)) contrast(var(--wf-pip-contrast)) blur(var(--wf-pip-blur-radius));
             filter: blur(0);
             transition: backdrop-filter 0.3s ease, filter 0.3s ease;
             border: 1px solid var(--wf-pip-border) !important;
+            border-radius: var(--wf-pip-control-radius) !important;
             box-shadow: none !important;
-            padding: 0 !important;
           }
   
           /*noinspection CssInvalidFunction*/
           .grey-line {
             width: calc(100% - 10px) !important;
-            margin: 0 auto !important;
+            margin: 8px auto !important;
             background-color: var(--wf-pip-border) !important;
+          }
+
+          #playback-rate-slider {
+            &::-moz-range-track {
+              background-color: var(--wf-pip-control-hover) !important;
+            }
+
+            &::-moz-range-progress {
+              background-color: var(--wf-pip-text) !important;
+            }
+
+            &::-moz-range-thumb {
+              background-color: var(--wf-pip-text) !important;
+              border: 1px solid var(--wf-pip-border) !important;
+            }
+          }
+
+          .playback-rate-preset {
+            background-color: var(--wf-pip-control-hover) !important;
+            color: var(--wf-pip-text) !important;
+            border: 1px solid transparent !important;
+            border-radius: var(--wf-pip-control-radius) !important;
+
+            &:hover {
+              border-color: var(--wf-pip-border) !important;
+            }
+
+            &[aria-pressed="true"] {
+              background-color: var(--wf-pip-text) !important;
+              color: var(--wf-pip-bg) !important;
+            }
           }
   
           &.hide {
@@ -510,7 +523,7 @@
             opacity: 0 !important;
             pointer-events: none !important;
   
-            & > .panel-fieldset {
+            & > .panel-controls-box {
               backdrop-filter: none !important;
               filter: blur(5px);
             }

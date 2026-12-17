@@ -1,5 +1,6 @@
 /* === BOTTOMBAR === */
 
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 /* bottombar */
 /* :root:not([zen-single-toolbar="true"]){
   #zen-appcontent-navbar-wrapper{
@@ -13,25 +14,25 @@
 @media not (-moz-pref("zen.view.use-single-toolbar")) {
   /* URL bar position preference - TOP */
 @media (-moz-pref("wireframe.urlbar.position.top")) {
-  #zen-appcontent-wrapper {
+  :root:not([zen-little-window]) #zen-appcontent-wrapper {
     flex-direction: column;
   }
 }
 
 /* URL bar position preference - BOTTOM (default) */
 @media not (-moz-pref("wireframe.urlbar.position.top")) {
-    #zen-appcontent-wrapper {
+    :root:not([zen-little-window]) #zen-appcontent-wrapper {
       flex-direction: column-reverse;
     }
 
-    :root[zen-right-side="true"]:not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]) #zen-tabbox-wrapper {
+    :root:not([zen-little-window])[zen-right-side="true"]:not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]) #zen-tabbox-wrapper {
       margin-top: var(--na-window-margin) !important;
       margin-left: var(--na-window-margin) !important;
       margin-right: 0 !important;
       margin-bottom: 0 !important;
     }
 
-    :root:not([zen-right-side="true"]):not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]) #zen-tabbox-wrapper {
+    :root:not([zen-little-window]):not([zen-right-side="true"]):not([zen-compact-mode="true"]):not([inDOMFullscreen="true"]) #zen-tabbox-wrapper {
       margin-top: var(--na-window-margin) !important;
       margin-left: 0 !important;
       margin-right: var(--na-window-margin) !important;
@@ -41,7 +42,7 @@
 }
 
 
-#zen-appcontent-navbar-container {
+:root:not([zen-little-window]) #zen-appcontent-navbar-container {
   border: 0px solid var(--na-color-border) !important;
   border-radius: 0px !important;
   border-color: var(--na-color-border) !important;
@@ -52,18 +53,18 @@
   order: 1 !important;
 }
 
-#nav-bar-customization-target {
+:root:not([zen-little-window]) #nav-bar-customization-target {
   padding-inline: 10px !important;
   transition: padding-inline 0.3s normal !important;
 }
 
-:root[zen-single-toolbar="true"] #nav-bar-customization-target {
+:root:not([zen-little-window])[zen-single-toolbar="true"] #nav-bar-customization-target {
   padding-inline: 0px !important;
 }
 
 /* padding for controls reverse */
 @media (-moz-pref("wireframe.controls.reverse")){
-  :root:not([zen-single-toolbar="true"]){
+  :root:not([zen-little-window]):not([zen-single-toolbar="true"]){
     #zen-appcontent-navbar-wrapper{
       padding-right: 10px !important;
     }
@@ -74,15 +75,15 @@
 
 @media not (-moz-pref("zen.view.use-single-toolbar")) {
   @media (-moz-pref("wireframe.toolbar.hide")) {
-    #zen-appcontent-navbar-container #identity-box,
-    #zen-appcontent-navbar-container #page-action-buttons,
-    #zen-appcontent-navbar-container #zen-copy-url-button,
-    #zen-appcontent-navbar-container #tracking-protection-icon-container,
-    #zen-appcontent-navbar-container .toolbarbutton-1 {
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container #identity-box,
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container #page-action-buttons,
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container #zen-copy-url-button,
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container #tracking-protection-icon-container,
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container .toolbarbutton-1 {
       visibility: collapse !important;
     }
 
-    :root:not(:has(.tabbrowser-tab[selected][busy])):is(
+    :root:not([zen-little-window]):not(:has(.tabbrowser-tab[selected][busy])):is(
       :has(#customization-content-container:hover),
       :has(toolbarpaletteitem:active),
       :has(.anchor-root[open]),
@@ -112,7 +113,7 @@
 /* fix for hidden navigation icons in collapsed toolbar */
 @media (-moz-pref("wireframe.urlbar.position.top")){
   @media (-moz-pref("wireframe.controls.reverse")){
-    :root:not([zen-single-toolbar="true"]) #nav-bar{
+    :root:not([zen-little-window]):not([zen-single-toolbar="true"]) #nav-bar{
       margin-left: 10px !important;
       width: calc(100% + var(--zen-toolbox-max-width) - var(--zen-element-separation) - 60px) !important;
     }
@@ -132,14 +133,14 @@
 
 
 /* bottombar background transparent for expanded urlbar */
-.urlbar-background,
-#urlbar-container {
+:root:not([zen-little-window]) .urlbar-background,
+:root:not([zen-little-window]) #urlbar-container {
   background-color: var(--na-color-zero) !important;
 }
 
 /* urlbar loading */
 
-#urlbar .urlbar-input-container::before {
+:root:not([zen-little-window]) #urlbar .urlbar-input-container::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -154,13 +155,13 @@
 }
 
 /* wireframe-tab-* attributes are mirrored from the selected tab by wireframe.uc.js */
-#main-window[wireframe-tab-busy] .urlbar-input-container::before {
+#main-window:not([zen-little-window])[wireframe-tab-busy] .urlbar-input-container::before {
   animation-play-state: running;
   opacity: 1;
 }
 
-#main-window[wireframe-tab-busy] #zen-copy-url-button,
-#main-window[wireframe-tab-busy] #identity-box {
+#main-window:not([zen-little-window])[wireframe-tab-busy] #zen-copy-url-button,
+#main-window:not([zen-little-window])[wireframe-tab-busy] #identity-box {
   display: none !important;
 }
 
@@ -173,7 +174,7 @@
   } */
 
 
-.tab-stack {
+:root:not([zen-little-window]) .tab-stack {
   box-shadow: none !important;
   box-sizing: none !important;
   padding: 0px !important;
@@ -182,11 +183,12 @@
 }
 
 /* urlbar action button */
-.urlbar-page-action,
-#tracking-protection-icon-container {
+:root:not([zen-little-window]) .urlbar-page-action,
+:root:not([zen-little-window]) #tracking-protection-icon-container {
   margin-left: 10px !important;
 }
 
-#page-action-buttons {
+:root:not([zen-little-window]) #page-action-buttons {
   margin-right: 3.5px !important;
+}
 }

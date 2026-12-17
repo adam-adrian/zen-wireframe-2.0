@@ -17,8 +17,8 @@
 }
 
 /* === Empty-tab logo: colorable without touching the bg or PiP === */
-
-.browserStack::before {
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+:root:not([zen-little-window]) .browserStack::before {
     content: "" !important;
     position: absolute !important;
     left: 50% !important;
@@ -37,7 +37,7 @@
 }
 
 /* ensure the tab content container is a positioned container for the pseudo */
-#main-window[zen-has-empty-tab="true"] .browserStack {
+#main-window:not([zen-little-window])[zen-has-empty-tab="true"] .browserStack {
     position: relative !important;
     z-index: 0 !important;
     background-color: var(--na-blank-bg) !important;
@@ -48,7 +48,7 @@
 }
 
 /* blank logo on pseudo element */
-#main-window[zen-has-empty-tab="true"] .browserStack::before {
+#main-window:not([zen-little-window])[zen-has-empty-tab="true"] .browserStack::before {
     content: "" !important;
     position: absolute !important;
     left: 50% !important;
@@ -73,8 +73,9 @@
 }
 
 /* blank logo reduced opacity on inactive window */
-#main-window[zen-has-empty-tab="true"] .browserStack:-moz-window-inactive::before {
+#main-window:not([zen-little-window])[zen-has-empty-tab="true"] .browserStack:-moz-window-inactive::before {
   opacity: 0.45 !important;
+}
 }
 
 
