@@ -13,7 +13,7 @@
   color: var(--toolbox-textcolor, var(--text-color)) !important;
 }
 
-.browser-toolbar {
+:root:not([zen-little-window]) .browser-toolbar {
 /*   margin: 0px !important; */
   padding: 0px !important;
 }

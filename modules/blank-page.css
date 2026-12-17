@@ -98,7 +98,9 @@
 
 /* === Logo Options (switchable via wireframe.blank.logo) === */
 
-@media (-moz-pref("wireframe.blank.logo", "none")),
+@media (-moz-pref("wireframe.blank.logo", "off")),
+       (-moz-pref("wireframe.blank.logo", "none")),
+       (-moz-pref("wireframe.blank.logo", "")),
        (-moz-pref("wireframe.blank.logo", "0")),
        (-moz-pref("wireframe.blank.logo", 0)) {
     :root {

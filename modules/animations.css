@@ -1,5 +1,6 @@
 /* === ANIMATION === */
 
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 /* === ZEN WORKSPACE SWITCHER — POLISHED FAN === */
 @media (-moz-pref("wireframe.workspace-switch.fan")) {
 
@@ -298,7 +299,6 @@
 /* Credits to Tanay-Kar */
 
 @media (-moz-pref("wireframe.tab-loading.animation", "loadbar")){
-  @-moz-document url("chrome://browser/content/browser.xhtml") {
     :root:not([zen-little-window]) #zen-loading-progress-bar {
       display: none !important;
     }
@@ -365,14 +365,13 @@
         }
       }
     }
-  }
 }
 
 /* === TAB LOADING TAB-BACKGROUND EFFECT === */
 
 @media (-moz-pref("wireframe.tab-loading.animation", "tab-bg-loading")){
   /* progress fill layer */
-  .tabbrowser-tab[busy] .tab-background {
+  :root:not([zen-little-window]) .tabbrowser-tab[busy] .tab-background {
     background: var(--tab-background-color-selected);
     width: 0%;
     animation: tabFillAnim 2s linear infinite;
@@ -389,7 +388,6 @@
 
 /* === COMBINED TAB LOADING ANIMATIONS === */
 @media (-moz-pref("wireframe.tab-loading.animation", "both")){
-  @-moz-document url("chrome://browser/content/browser.xhtml") {
     :root:not([zen-little-window]) #zen-loading-progress-bar {
       display: none !important;
     }
@@ -456,10 +454,9 @@
         }
       }
     }
-  }
   
   /* progress fill layer */
-  .tabbrowser-tab[busy] .tab-background {
+  :root:not([zen-little-window]) .tabbrowser-tab[busy] .tab-background {
     background: var(--tab-background-color-selected);
     width: 0%;
     animation: tabFillAnim 2s linear infinite;
@@ -472,6 +469,7 @@
     50%  { width: 95%; opacity: 0.75; }
     100% { width: 95%; opacity: 1; }
   }
+}
 }
 
 

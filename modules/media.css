@@ -131,16 +131,15 @@
 
 
 /*Credit: JustAdumbPrson*/
-@-moz-document url-prefix("chrome:") {
-  /* Add rounded corners to player holder */
-  .player-holder {
-    border-radius: 7.6px !important; /* Adjust the radius as needed */
-  }
-  
-  /* ------------------------- Picture in Picture ------------------------- */
-  
+/* ------------------------- Picture in Picture ------------------------- */
+
   @media not -moz-pref("wireframe.pip.disabled") {
     @-moz-document url("chrome://global/content/pictureinpicture/player.xhtml") {
+      /* Add rounded corners to player holder */
+      .player-holder {
+        border-radius: 7.6px !important; /* Adjust the radius as needed */
+      }
+
       /*noinspection CssInvalidFunction*/
       * {
         /* Wireframe theme colors - using existing variables */
@@ -149,7 +148,7 @@
         --wf-pip-text: var(--na-color-text);
         --wf-pip-control-bg: var(--na-color-bg);
         --wf-pip-control-hover: var(--na-color-text-second);
-        --wf-pip-control-active: var(--na-color-bg-second);
+        --wf-pip-control-active: light-dark(rgba(30, 30, 31, 0.35), rgba(209, 207, 192, 0.35));
         --wf-pip-blur-radius: 10px;
         --wf-pip-control-radius: 0px;
         --wf-pip-saturation: 1;
@@ -532,7 +531,7 @@
   
         &.muted {
           #controls-bottom {
-            #audio {
+            button.control-button#audio {
               background-image: url("chrome://browser/skin/zen-icons/media-mute.svg") !important;
             }
           }
@@ -540,7 +539,7 @@
   
         &.playing {
           #controls-bottom {
-            #playpause {
+            button.control-button#playpause {
               background-image: url("chrome://browser/skin/zen-icons/media-pause.svg") !important;
             }
           }
@@ -580,7 +579,6 @@
       }
     }
   }
-}
 
 /* === Picture-in-Picture Border Radius Preferences === */
 @media (-moz-pref("wireframe.pip.border_radius", 0)) {

@@ -26,21 +26,29 @@
     underlay.style.width = `${rect.width}px`;
     underlay.style.height = `${rect.height}px`;
   };
+  let activeUrlbarAnim = null;
   const observer = new MutationObserver(() => {
     if (!urlbarShown() || root.hasAttribute("zen-little-window") || urlbar.hasAttribute("zen-inline-urlbar")) {
+      activeUrlbarAnim = null;
       root.removeAttribute("wireframe-urlbar-animating");
       return;
     }
     const anim = replay(urlbar, urlbarShown);
     if (!anim) {
+      activeUrlbarAnim = null;
       root.removeAttribute("wireframe-urlbar-animating");
       return;
     }
+    activeUrlbarAnim = anim;
     root.setAttribute("wireframe-urlbar-animating", "true");
     anim.finished.then(() => {
+      if (activeUrlbarAnim !== anim) return;
+      activeUrlbarAnim = null;
       root.removeAttribute("wireframe-urlbar-animating");
       syncUrlbarUnderlay();
     }, () => {
+      if (activeUrlbarAnim !== anim) return;
+      activeUrlbarAnim = null;
       root.removeAttribute("wireframe-urlbar-animating");
     });
   });
@@ -111,6 +119,7 @@
 
   window.addUnloadListener?.(() => {
     observer.disconnect();
+    activeUrlbarAnim = null;
     window.removeEventListener("findbaropen", onFindbarOpen);
     tabObserver.disconnect();
     compactObserver.disconnect();

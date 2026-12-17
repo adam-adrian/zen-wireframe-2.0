@@ -20,10 +20,6 @@
     :root {
         --wireframe-font: "SUSEMono";
     }
-    
-    #titlebar .zen-current-workspace-indicator > label{
-        padding-top: 2px !important;
-    }
 }
 
 @media (-moz-pref("wireframe.font", "Bricolage")) {
@@ -36,25 +32,27 @@
     :root {
         --wireframe-font: "GeistMono";
     }
-    
-    #titlebar .zen-current-workspace-indicator > label{
-        padding-top: 2px !important;
-    }
 }
 
 @media (-moz-pref("wireframe.font", "JetBrainsMono")) {
     :root {
         --wireframe-font: "JetBrainsMono";
     }
-    
-    #titlebar .zen-current-workspace-indicator > label{
-        padding-top: 2px !important;
-    }
 }
 
 @media (-moz-pref("wireframe.font", "Monocraft")) {
     :root {
         --wireframe-font: "Monocraft";
+    }
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+    @media (-moz-pref("wireframe.font", "SUSEMono")),
+           (-moz-pref("wireframe.font", "GeistMono")),
+           (-moz-pref("wireframe.font", "JetBrainsMono")) {
+        :root:not([zen-little-window]) #titlebar .zen-current-workspace-indicator > label {
+            padding-top: 2px !important;
+        }
     }
 }
 

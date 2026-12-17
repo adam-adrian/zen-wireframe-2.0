@@ -565,7 +565,6 @@
     &[visuallyselected] > .tab-stack > .tab-background::before {
       background: rgba(0,0,0,0.2) !important;
       margin: 0 !important;
-      border-radius: var(--na-essen-border-radius) !important;
     }
   }
 }

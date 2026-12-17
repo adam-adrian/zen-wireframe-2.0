@@ -401,32 +401,34 @@
     }
 
     /* floating urlbar position for compact sidebar */
-    &[zen-compact-mode="true"]:not([zen-right-side="true"]) {
-        #urlbar[open]:not([zen-inline-urlbar]) {
-            min-width: var(--na-urlbar-width) !important;
-            max-width: var(--na-urlbar-width) !important;
-            left: 50% !important;
-            /*   transform: translateX(-50%) !important; */ /*removed becasue the animation handles it*/
-            right: auto !important;
-            display: flex !important;
-            flex-direction: column !important;
-            top: auto !important;
-            bottom: 62.5px !important;
-        }
-    }
+    @media not (-moz-pref("wireframe.urlbar.position.top")) {
+      &[zen-compact-mode="true"]:not([zen-right-side="true"]) {
+          #urlbar[open]:not([zen-inline-urlbar]) {
+              min-width: var(--na-urlbar-width) !important;
+              max-width: var(--na-urlbar-width) !important;
+              left: 50% !important;
+              /*   transform: translateX(-50%) !important; */ /*removed becasue the animation handles it*/
+              right: auto !important;
+              display: flex !important;
+              flex-direction: column !important;
+              top: auto !important;
+              bottom: 62.5px !important;
+          }
+      }
 
-    &[zen-compact-mode="true"][zen-right-side="true"] {
-        #urlbar[open]:not([zen-inline-urlbar]) {
-            min-width: var(--na-urlbar-width) !important;
-            max-width: var(--na-urlbar-width) !important;
-            left: 50% !important;
-            /*   transform: translateX(-50%) !important; */ /*removed becasue the animation handles it*/
-            right: auto !important;
-            display: flex !important;
-            flex-direction: column !important;
-            top: auto !important;
-            bottom: 62.5px !important;
-        }
+      &[zen-compact-mode="true"][zen-right-side="true"] {
+          #urlbar[open]:not([zen-inline-urlbar]) {
+              min-width: var(--na-urlbar-width) !important;
+              max-width: var(--na-urlbar-width) !important;
+              left: 50% !important;
+              /*   transform: translateX(-50%) !important; */ /*removed becasue the animation handles it*/
+              right: auto !important;
+              display: flex !important;
+              flex-direction: column !important;
+              top: auto !important;
+              bottom: 62.5px !important;
+          }
+      }
     }
 
     #navigator-toolbox:not([zen-user-show]) #urlbar#urlbar[zen-floating-urlbar="true"][open]:not([zen-inline-urlbar]) {
@@ -641,57 +643,6 @@
     /* urlbar uses webview border radius */
     .urlbar-background{
       border-radius: var(--na-urlbar-border-radius) !important;
-    }
-
-    /* urlbar behavior on expanded single-toolbar mode*/
-    &:not(
-            [zen-right-side="true"]
-        )[zen-sidebar-expanded="true"][zen-compact-mode="true"] {
-        #urlbar-container:has(#urlbar[open]:not([zen-inline-urlbar])) {
-            left: 0 !important;
-            right: auto !important;
-            margin-inline: 0px !important;
-        }
-
-        #navigator-toolbox[zen-user-show] #urlbar-container:hover:has(#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar])) {
-            margin-left: 0px !important;
-        }
-
-        #navigator-toolbox:not([zen-user-show]) #urlbar#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar]) {
-            margin-left: 0px !important;
-        }
-
-        #navigator-toolbox:not([zen-user-show])[zen-has-hover] #urlbar#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar]):not(:hover) {
-            margin-left: 0px !important;
-        }
-
-        #navigator-toolbox #urlbar#urlbar[open]:not([zen-floating-urlbar="true"]):not([zen-inline-urlbar]) {
-            margin-left: 0px !important;
-        }
-    }
-
-    &[zen-right-side="true"][zen-sidebar-expanded="true"][zen-compact-mode="true"] {
-        #urlbar-container:has(#urlbar[open]:not([zen-inline-urlbar])) {
-            left: auto !important;
-            right: 0 !important;
-            margin-inline: 0px !important;
-        }
-
-        #navigator-toolbox[zen-user-show] #urlbar-container:hover:has(#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar])) {
-            margin-right: 0px !important;
-        }
-
-        #navigator-toolbox:not([zen-user-show]) #urlbar#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar]) {
-            margin-right: 0px !important;
-        }
-
-        #navigator-toolbox:not([zen-user-show])[zen-has-hover] #urlbar#urlbar[zen-floating-urlbar="true"]:not([zen-inline-urlbar]):not(:hover) {
-            margin-right: 0px !important;
-        }
-
-        #navigator-toolbox #urlbar#urlbar[open]:not([zen-floating-urlbar="true"]):not([zen-inline-urlbar]) {
-            margin-right: 0px !important;
-        }
     }
 
     #urlbar[open]:not([zen-inline-urlbar]) {

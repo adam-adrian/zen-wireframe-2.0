@@ -432,7 +432,7 @@
     "defaultValue": "wireframe",
     "options": [
       {
-        "value": "none",
+        "value": "off",
         "label": "No Logo"
       },
       {
