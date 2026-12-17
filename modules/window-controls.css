@@ -1,17 +1,14 @@
 /* ------------------ */
 @-moz-document url("chrome://browser/content/browser.xhtml") {
-:root:not([zen-little-window]) {
 @media not (-moz-pref("wireframe.macos.controls")){
   /* minimize, maximize, and close button */
   @media -moz-pref("zen.tabs.vertical") {
-  &:not([zen-window-buttons-reversed="true"]) {
-    &[zen-right-side="true"] #zen-sidebar-top-buttons .titlebar-buttonbox-container {
+    :root:not([zen-little-window]):not([zen-window-buttons-reversed="true"])[zen-right-side="true"] #zen-sidebar-top-buttons .titlebar-buttonbox-container {
       margin-right: calc(-1 * var(--zen-toolbox-padding));
       margin-top: 0px !important;
       height: calc(4px + var(--zen-toolbar-height)) !important;
     }
   }
-}
   
   
   .titlebar-buttonbox {
@@ -21,6 +18,10 @@
     scale: 0.85 !important;
     transform: translate(0px,0px) !important;
     gap: 5px !important;
+  }
+
+  :root[zen-little-window] .titlebar-buttonbox {
+    margin-inline: 6px 2px !important;
   }
 
   .titlebar-button {
@@ -169,7 +170,7 @@
   }
   
   /* Adjust specific window control buttons */
-  .titlebar-buttonbox-container {
+  :root:not([zen-little-window]) .titlebar-buttonbox-container {
     order: -1 !important;
     margin-left: 8px !important;
   }
@@ -187,11 +188,11 @@
 
 @media (-moz-pref("wireframe.macos.controls")){
   @media (-moz-pref("wireframe.controls.reverse")){
-    .titlebar-buttonbox-container{
+    :root:not([zen-little-window]) .titlebar-buttonbox-container{
       margin-right: 0px !important;
     }
     
-    #zen-appcontent-navbar-container{
+    :root:not([zen-little-window]) #zen-appcontent-navbar-container{
       margin-right: 0px !important;
     }
   }
@@ -200,10 +201,9 @@
 /* adjust height for top urlbar and buttons in sidebar */
 @media not (-moz-pref("zen.view.use-single-toolbar")){
   @media (-moz-pref("wireframe.urlbar.position.top")){
-    #zen-sidebar-top-buttons{
+    :root:not([zen-little-window]) #zen-sidebar-top-buttons{
       margin-top: -4px !important;
     }
   }
-}
 }
 }
