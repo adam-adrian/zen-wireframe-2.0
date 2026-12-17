@@ -1,11 +1,13 @@
 /* ------------------ */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+:root:not([zen-little-window]) {
 @media not (-moz-pref("wireframe.macos.controls")){
   /* minimize, maximize, and close button */
   @media -moz-pref("zen.tabs.vertical") {
-  :root:not([zen-window-buttons-reversed="true"]) {
-    &:root[zen-right-side="true"] #zen-sidebar-top-buttons .titlebar-buttonbox-container {
+  &:not([zen-window-buttons-reversed="true"]) {
+    &[zen-right-side="true"] #zen-sidebar-top-buttons .titlebar-buttonbox-container {
       margin-right: calc(-1 * var(--zen-toolbox-padding));
-      margin-top: 0px !important;;
+      margin-top: 0px !important;
       height: calc(4px + var(--zen-toolbar-height)) !important;
     }
   }
@@ -202,4 +204,6 @@
       margin-top: -4px !important;
     }
   }
+}
+}
 }

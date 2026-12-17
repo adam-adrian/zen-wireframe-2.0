@@ -18,7 +18,7 @@
 
     background-color: color-mix(
       in srgb,
-      var(--tab-selected-bgcolor) 50%,
+      var(--tab-background-color-selected) 50%,
       transparent
     ) !important;
 
@@ -131,7 +131,7 @@
   #zen-workspaces-button:hover > toolbarbutton {
     filter: drop-shadow(
       0 0 5px
-      color-mix(in srgb, var(--tab-selected-bgcolor) 55%, transparent)
+      color-mix(in srgb, var(--tab-background-color-selected) 55%, transparent)
     );
   }
   
@@ -369,7 +369,7 @@
 @media (-moz-pref("wireframe.tab-loading.animation", "tab-bg-loading")){
   /* progress fill layer */
   .tabbrowser-tab[busy] .tab-background {
-    background: var(--tab-selected-bgcolor);
+    background: var(--tab-background-color-selected);
     width: 0%;
     animation: tabFillAnim 2s linear infinite;
     pointer-events: none;
@@ -452,7 +452,7 @@
   
   /* progress fill layer */
   .tabbrowser-tab[busy] .tab-background {
-    background: var(--tab-selected-bgcolor);
+    background: var(--tab-background-color-selected);
     width: 0%;
     animation: tabFillAnim 2s linear infinite;
     pointer-events: none;

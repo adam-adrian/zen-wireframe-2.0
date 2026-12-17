@@ -1,4 +1,5 @@
 /* hide bottom left status bar when link is hovered*/
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 #statuspanel {
   padding: 10px !important;
 }
@@ -9,7 +10,7 @@
   border-radius: var(--na-user-border-radius) !important;
   corner-shape: var(--wf-shape-panel) !important;
   background: var(--zen-primary-color) !important;
-  color: var(--zen-primary-text) !important;
+  color: var(--toolbox-textcolor, var(--text-color)) !important;
 }
 
 .browser-toolbar {
@@ -21,4 +22,5 @@
   #statuspanel {
     display: none !important;
   }
+}
 }

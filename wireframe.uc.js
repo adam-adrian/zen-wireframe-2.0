@@ -5,18 +5,44 @@
 {
   const replay = (el, isShown) => {
     const anim = el.getAnimations().find(a => a.animationName && a.animationName !== "none");
-    if (!anim) return;
+    if (!anim) return null;
     anim.pause();
     anim.currentTime = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (isShown() && anim.playState === "paused") anim.play();
     }));
+    return anim;
   };
 
+  const root = document.documentElement;
   const urlbar = gURLBar;
   const urlbarShown = () => urlbar.hasAttribute("open");
+  const syncUrlbarUnderlay = () => {
+    const underlay = document.getElementById("zen-urlbar-underlay");
+    if (!underlay || !urlbar.hasAttribute("breakout-extend")) return;
+    const rect = window.windowUtils.getBoundsWithoutFlushing(urlbar);
+    underlay.style.top = `${rect.top}px`;
+    underlay.style.left = `${rect.left}px`;
+    underlay.style.width = `${rect.width}px`;
+    underlay.style.height = `${rect.height}px`;
+  };
   const observer = new MutationObserver(() => {
-    if (urlbarShown()) replay(urlbar, urlbarShown);
+    if (!urlbarShown() || root.hasAttribute("zen-little-window") || urlbar.hasAttribute("zen-inline-urlbar")) {
+      root.removeAttribute("wireframe-urlbar-animating");
+      return;
+    }
+    const anim = replay(urlbar, urlbarShown);
+    if (!anim) {
+      root.removeAttribute("wireframe-urlbar-animating");
+      return;
+    }
+    root.setAttribute("wireframe-urlbar-animating", "true");
+    anim.finished.then(() => {
+      root.removeAttribute("wireframe-urlbar-animating");
+      syncUrlbarUnderlay();
+    }, () => {
+      root.removeAttribute("wireframe-urlbar-animating");
+    });
   });
   observer.observe(urlbar, { attributeFilter: ["open"] });
 
@@ -26,7 +52,6 @@
   // Mirror the selected tab's loading state onto :root as wireframe-tab-*. CSS used
   // :root:has(.tabbrowser-tab[selected][busy]) before, which re-matched every tab on
   // each load start/stop and tab switch.
-  const root = document.documentElement;
   const mirrored = ["busy", "pendingicon", "progress", "muted"];
   const syncTab = () => {
     const tab = gBrowser.selectedTab;
@@ -86,6 +111,7 @@
     tabObserver.disconnect();
     compactObserver.disconnect();
     clearTransitionFlags();
+    root.removeAttribute("wireframe-urlbar-animating");
     gBrowser.tabContainer.removeEventListener("TabSelect", onTabSelect);
     for (const attr of mirrored) root.removeAttribute(`wireframe-tab-${attr}`);
   });

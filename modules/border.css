@@ -1,5 +1,6 @@
 /* === BORDER === */
 
+@-moz-document url("chrome://browser/content/browser.xhtml") {
 /* === OUTER BROWSER BORDER FIX === */
 /* Force zero border-radius on all possible browser container elements */
 :root,
@@ -289,7 +290,7 @@ body > hbox {
 /* WEBVIEW BORDER RADIUS */
 
 #tabbrowser-tabbox,
-#tabbrowser-tabbox > *:not(:where(#zen-split-view-fake-browser)) {
+#tabbrowser-tabbox > *:not(:where(#zen-split-view-fake-browser, #zen-toast-container, #sidebar-box, #tabbrowser-tabpanels[zen-split-view="true"])) {
     margin: 0 !important;
     box-sizing: border-box !important;
     
@@ -401,7 +402,7 @@ body > hbox {
     @media not (-moz-pref("wireframe.urlbar.position.top")) {
         #zen-tabbox-wrapper,
         #tabbrowser-tabbox,
-        #tabbrowser-tabbox > *,
+        #tabbrowser-tabbox > #tabbrowser-tabpanels,
         .browserSidebarContainer,
         .browserSidebarContainer > * {
             border-bottom-left-radius: 0 !important;
@@ -412,7 +413,7 @@ body > hbox {
     @media (-moz-pref("wireframe.urlbar.position.top")) {
         #zen-tabbox-wrapper,
         #tabbrowser-tabbox,
-        #tabbrowser-tabbox > *,
+        #tabbrowser-tabbox > #tabbrowser-tabpanels,
         .browserSidebarContainer,
         .browserSidebarContainer > * {
             border-top-left-radius: 0 !important;
@@ -438,7 +439,7 @@ body > hbox {
 :root:not([sizemode="normal"])[zen-compact-mode="true"]:not([customizing]){
     #zen-tabbox-wrapper,
     #tabbrowser-tabbox,
-    #tabbrowser-tabbox > * {
+    #tabbrowser-tabbox > #tabbrowser-tabpanels {
         border-radius: 0 !important;
     }
 }
@@ -657,4 +658,5 @@ browser {
     transform: translateX(-3%) !important;
     border-radius: var(--na-user-border-radius) !important;
   }
+}
 }

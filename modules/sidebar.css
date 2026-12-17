@@ -170,10 +170,11 @@
   }
 }
 
-/* Zen hides the compact toolbox with translate = sidebar width + separation;
-   add the 20px #titlebar margin above so no strip of the sidebar peeks out. */
-:root:not([zen-single-toolbar="true"])[zen-compact-mode="true"] #navigator-toolbox {
-  --zen-compact-hidden-distance: calc(var(--zen-sidebar-width) + var(--zen-element-separation) + 20px - 1px) !important;
+/* Zen hides the compact toolbox via `translate` by `--zen-compact-hidden-distance`;
+   add 20px to match the floating #titlebar margin so no strip peeks out in
+   either expanded or collapsed icon-only mode. */
+:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"] #navigator-toolbox {
+  --zen-compact-hidden-distance: calc(100% + 20px) !important;
 }
 
 /* ==== COMPACT SIDEBAR - SINGLE-TOOLBAR ==== */
@@ -217,18 +218,16 @@
     }
   }
 
-  :root[zen-single-toolbar="true"][zen-compact-mode="true"] #navigator-toolbox {
-    --zen-compact-hidden-distance: calc(var(--zen-sidebar-width) + var(--zen-element-separation) + 20px - 1px) !important;
+  :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"] #navigator-toolbox {
+    --zen-compact-hidden-distance: calc(100% + 20px) !important;
   }
 
-  /* Zen places #zen-dragover-background from the toolbox edges and the target row's
-     viewport top, assuming the stock compact toolbox. Match the floating card instead:
-     #titlebar margin 20px + padding 10px, and the toolbox's top: 22px above. */
-  :root[zen-single-toolbar="true"][zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([zen-compact-animating]) #zen-dragover-background {
+  /* Zen 1.25b+ ZenDragAndDrop already subtracts toolboxTop for the y coordinate;
+     only horizontal padding for the floating card's 20px margin + 10px padding is needed. */
+  :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"][zen-sidebar-expanded="true"]:not([zen-compact-animating]) #zen-dragover-background {
     left: 30px !important;
     right: 10px !important;
     width: auto !important;
-    transform: translateY(-22px) !important;
     border-radius: var(--na-tab-border-radius) !important;
     corner-shape: var(--wf-shape-tab) !important;
   }
@@ -354,7 +353,7 @@
   position: absolute;
   top: 24px;
   right: 0;
-  background: color-mix(in srgb, var(--toolbar-bgcolor) 70%, transparent);
+  background: color-mix(in srgb, var(--toolbar-background-color) 70%, transparent);
   backdrop-filter: blur(6px);
   border-radius: 8px;
   padding: 4px 0;
@@ -373,7 +372,7 @@
 }
 
 .zw-menu div:hover {
-  background: color-mix(in srgb, var(--toolbarbutton-active-bgcolor) 50%, transparent);
+  background: color-mix(in srgb, var(--toolbarbutton-background-color-active) 50%, transparent);
 }
 
 
@@ -562,7 +561,7 @@
 .close-icon,
 .reset-icon {
   &:hover {
-    outline-color: var(--toolbarbutton-hover-outline-color);
+    outline-color: var(--toolbarbutton-background-color-hover);
   }
 }
 
