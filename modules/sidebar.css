@@ -169,12 +169,9 @@
   }
 }
 
-/* Zen hides the compact toolbox via `translate` by `--zen-compact-hidden-distance`;
-   add 20px to match the floating #titlebar margin so no strip peeks out in
-   either expanded or collapsed icon-only mode. */
-:root:not([zen-little-window]):not([zen-single-toolbar="true"])[zen-compact-mode="true"] #navigator-toolbox {
-  --zen-compact-hidden-distance: calc(100% + 20px) !important;
-}
+/* Zen 1.28t's native `--zen-compact-hidden-distance: calc(100% - var(--zen-compact-float) - 1px)`
+   already accounts for #titlebar's 20px margin (part of #navigator-toolbox width) while keeping
+   the edge hover hitbox intact. */
 
 /* ==== COMPACT SIDEBAR - SINGLE-TOOLBAR ==== */
 
@@ -215,10 +212,6 @@
     :root:not([zen-little-window])[zen-single-toolbar="true"][zen-right-side][zen-compact-mode="true"]:not([wireframe-compact-entering]):not([wireframe-compact-exiting]) #titlebar{
       margin-right: 20px !important;
     }
-  }
-
-  :root:not([zen-little-window])[zen-single-toolbar="true"][zen-compact-mode="true"] #navigator-toolbox {
-    --zen-compact-hidden-distance: calc(100% + 20px) !important;
   }
 
   /* Zen 1.25b+ ZenDragAndDrop already subtracts toolboxTop for the y coordinate;
@@ -736,23 +729,34 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
  */
 /* === TRANSPARENT COMPACT SIDEBAR === */
 @media (-moz-pref("wireframe.compact.sidebar.transparent")) {
-  /* Single-pass frosted glass on the toolbar background itself so Zen's native
-     acrylic-sidebar doesn't stack a second blur or collide with ::before fade layers. */
+  /* Single-pass frosted glass on .zen-toolbar-background while preserving Zen's
+     workspace theme/gradient layers on ::before and ::after. */
   :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background {
-    background: color-mix(
-      in srgb,
-      var(--zen-primary-color) 18%,
-      light-dark(rgba(255, 255, 255, 0.28), rgba(20, 20, 24, 0.28))
-    ) !important;
-    backdrop-filter: blur(24px) saturate(140%) brightness(1.1) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(140%) brightness(1.1) !important;
+    background: light-dark(rgb(233 233 233 / 16%), rgb(16 16 16 / 16%)) !important;
+    backdrop-filter: blur(36px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(140%) !important;
     opacity: 1 !important;
   }
 
-  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::before,
-  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::after {
-    background: transparent !important;
-    outline: none !important;
+  /* When Zen's native acrylic-sidebar is off, ::before/::after carry opaque workspace
+     colors/gradients; attenuate them so the frosted backdrop reads through cleanly
+     without losing contrast (~73% effective opacity over blur(36px)). */
+  @media not (-moz-pref("zen.theme.acrylic-sidebar")) {
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::after {
+      opacity: calc(var(--zen-background-opacity, 1) * 0.68) !important;
+    }
+
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::before {
+      opacity: calc((1 - var(--zen-background-opacity, 1)) * 0.68) !important;
+    }
+  }
+
+  /* When Zen's native acrylic-sidebar is on, ::before/::after are already translucent;
+     use a firmer acrylic base so it stays frosted instead of washing out. */
+  @media (-moz-pref("zen.theme.acrylic-sidebar")) {
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background {
+      background: light-dark(rgb(233 233 233 / 68%), rgb(16 16 16 / 68%)) !important;
+    }
   }
 
   /* keep UI elements above blur */
