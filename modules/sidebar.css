@@ -58,23 +58,21 @@
     }
   }
 
-   :root[zen-sidebar-expanded="true"] {
-      /* optional: slightly longer hide delay if your mouse motions are fast */
-      :root[zen-sidebar-expanded="true"] #zen-appcontent-navbar-wrapper[hidden="false"] {
-        transition-delay: 0.18s;
-      }
-    }
+  :root:not([zen-little-window])[zen-sidebar-expanded="true"] #zen-appcontent-navbar-wrapper[hidden="false"] {
+    /* optional: slightly longer hide delay if your mouse motions are fast */
+    transition-delay: 0.18s;
+  }
 
     /* auto hide top sidebar toolbar ALONG WITH menu button */
   @media (-moz-pref("wireframe.toolbar.hide")){
     :root:not([zen-little-window]) #zen-sidebar-top-buttons>#zen-sidebar-top-buttons-customization-target>* {
       opacity: 0 !important;
-      transition: opacity var(--na-anim-duration) normal !important;
+      transition: opacity var(--na-anim-duration) ease !important;
     }
     
     :root:not([zen-little-window]) #nav-bar-overflow-button{
       opacity: 0 !important;
-      transition: opacity var(--na-anim-duration) normal !important;
+      transition: opacity var(--na-anim-duration) ease !important;
     }
 
     :root:not([zen-little-window]):has(#zen-sidebar-top-buttons:hover) #zen-sidebar-top-buttons-customization-target>* {
@@ -671,13 +669,26 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
 
 /* Pill shapes (round + oversized radius = true pill regardless of size) */
 @media (-moz-pref("wireframe.tab.shape", "pill")) {
-  .tabbrowser-tab .tab-background:not([zen-essential]) {
+  .tabbrowser-tab:not([zen-essential]) .tab-background,
+  .tabbrowser-tab:not([zen-essential]) .tab-background::before,
+  #tabs-newtab-button,
+  #vertical-tabs-newtab-button {
     border-radius: 999px !important;
   }
 }
 
 @media (-moz-pref("wireframe.essen.shape", "pill")) {
-  .tabbrowser-tab[zen-essential] .tab-background {
+  .zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background,
+  .zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background::before,
+  .zen-essentials-container > .tabbrowser-tab[zen-essential] .tab-background::after {
+    border-radius: 999px !important;
+  }
+
+  tab-group[split-view-group][zen-essential="true"] {
+    --zen-essential-tile-radius: 999px;
+  }
+
+  tab-group[split-view-group][zen-essential="true"] > .tab-group-container {
     border-radius: 999px !important;
   }
 }

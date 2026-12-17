@@ -49,13 +49,13 @@
   margin-inline: 0px !important;
 /*   padding-inline: 10px !important; */
   box-sizing: border-box !important;
-  transition: padding-inline 0.3s normal;
+  transition: padding-inline 0.3s ease;
   order: 1 !important;
 }
 
 :root:not([zen-little-window]) #nav-bar-customization-target {
   padding-inline: 10px !important;
-  transition: padding-inline 0.3s normal !important;
+  transition: padding-inline 0.3s ease !important;
 }
 
 :root:not([zen-little-window])[zen-single-toolbar="true"] #nav-bar-customization-target {
@@ -83,7 +83,7 @@
       visibility: collapse !important;
     }
 
-    :root:not([zen-little-window]):not(:has(.tabbrowser-tab[selected][busy])):is(
+    :root:not([zen-little-window]):not([wireframe-tab-busy]):is(
       :has(#customization-content-container:hover),
       :has(toolbarpaletteitem:active),
       :has(.anchor-root[open]),
@@ -165,18 +165,8 @@
   display: none !important;
 }
 
-.tabbrowser-tab[busy] #urlbar {
-  animation: slideUpAdressBar var(--na-anim-duration) ease;
-}
-
-/*   #zen-appcontent-navbar-wrapper{
-    display: none !important;
-  } */
-
-
 :root:not([zen-little-window]) .tab-stack {
   box-shadow: none !important;
-  box-sizing: none !important;
   padding: 0px !important;
   margin: 0px !important;
   border: 0px !important;

@@ -28,7 +28,7 @@
     height: var(--wf-blank-logo-size, 150px) !important;
     opacity: 0 !important; /* hidden by default */
     transition: opacity 0.18s ease !important; /* smooth fade */
-    transition-delay: 0.33s ease !important; /* added delay */
+    transition-delay: 0.33s !important; /* added delay */
     pointer-events: none !important;
     z-index: 1 !important;
     background-repeat: no-repeat !important;
@@ -98,12 +98,14 @@
 
 /* === Logo Options (switchable via wireframe.blank.logo) === */
 
-@media (-moz-pref("wireframe.blank.logo",0)) {
+@media (-moz-pref("wireframe.blank.logo", "none")),
+       (-moz-pref("wireframe.blank.logo", "0")),
+       (-moz-pref("wireframe.blank.logo", 0)) {
     :root {
         --wf-blank-logo: none;
     }
 
-    #main-window:has([zen-has-empty-tab="true"]) .browserStack::before {
+    #main-window:not([zen-little-window])[zen-has-empty-tab="true"] .browserStack::before {
         display: none !important;
     }
 }

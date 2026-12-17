@@ -54,13 +54,16 @@
   // each load start/stop and tab switch.
   const mirrored = ["busy", "pendingicon", "progress", "muted"];
   const syncTab = () => {
-    const tab = gBrowser.selectedTab;
+    const tab = gBrowser?.selectedTab;
+    if (!tab) return;
     for (const attr of mirrored) root.toggleAttribute(`wireframe-tab-${attr}`, tab.hasAttribute(attr));
   };
   const tabObserver = new MutationObserver(syncTab);
   const onTabSelect = () => {
     tabObserver.disconnect();
-    tabObserver.observe(gBrowser.selectedTab, { attributeFilter: mirrored });
+    const tab = gBrowser?.selectedTab;
+    if (!tab) return;
+    tabObserver.observe(tab, { attributeFilter: mirrored });
     syncTab();
   };
   gBrowser.tabContainer.addEventListener("TabSelect", onTabSelect);
@@ -75,6 +78,7 @@
   let compactTurnedOnAt = 0;
   let transitionTimer;
   const clearTransitionFlags = () => {
+    compactTurnedOnAt = 0;
     root.removeAttribute("wireframe-compact-entering");
     root.removeAttribute("wireframe-compact-exiting");
     clearTimeout(transitionTimer);
