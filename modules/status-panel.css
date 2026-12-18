@@ -5,11 +5,16 @@
 }
 
 #statuspanel>label {
+  color-scheme: var(--toolbar-color-scheme);
   padding: 8px !important;
   border: 1px solid var(--na-color-border) !important;
   border-radius: var(--na-user-border-radius) !important;
   corner-shape: var(--wf-shape-panel) !important;
-  background: var(--zen-primary-color) !important;
+  background: color-mix(
+    in srgb,
+    var(--zen-primary-color) 24%,
+    light-dark(rgb(242, 242, 242), rgb(18, 18, 20))
+  ) !important;
   color: var(--toolbox-textcolor, var(--text-color)) !important;
 }
 

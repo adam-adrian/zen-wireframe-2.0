@@ -27,8 +27,15 @@
   corner-shape: var(--wf-shape-urlbar) !important;
 }
 
-:root:not([zen-little-window]) #urlbar[open]:not([zen-inline-urlbar]) .urlbar-background {
-  background: color-mix(in srgb, var(--wf-theme-primary) 82%, var(--zen-primary-color) 18%) !important;
+:root:not([zen-little-window]) #urlbar:not([zen-inline-urlbar]):is([open], [breakout-extend]) .urlbar-background {
+  /* Zen 1.28t clamps --zen-primary-color to a mid-tone UI accent; anchor it
+     to the active light/dark surface so the expanded urlbar stays grounded. */
+  --wf-urlbar-surface: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--wf-theme-primary) 82%, var(--zen-primary-color) 18%) 22%,
+    light-dark(rgb(242, 242, 242), rgb(18, 18, 20))
+  );
+  background: var(--wf-urlbar-surface) !important;
 }
 
 :root:not([zen-little-window]) #urlbar:not([zen-inline-urlbar]):is([open], [breakout-extend], :popover-open) {
@@ -58,11 +65,7 @@
 /* ====== FLOATING TRANSPARENT / FROSTED URLBAR ====== */
 @media (-moz-pref("wireframe.urlbar.blurred")) {
   :root:not([zen-little-window]) #urlbar:not([zen-inline-urlbar]):is([open], [breakout-extend]) .urlbar-background {
-    background: color-mix(
-      in srgb,
-      color-mix(in srgb, var(--wf-theme-primary) 82%, var(--zen-primary-color) 18%) 65%,
-      light-dark(rgba(255, 255, 255, 0.25), rgba(15, 25, 20, 0.40))
-    ) !important;
+    background: color-mix(in srgb, var(--wf-urlbar-surface) 78%, transparent) !important;
     backdrop-filter: blur(20px) saturate(140%) !important;
   }
 
