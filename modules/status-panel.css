@@ -10,10 +10,9 @@
   border: 1px solid var(--na-color-border) !important;
   border-radius: var(--na-user-border-radius) !important;
   corner-shape: var(--wf-shape-panel) !important;
-  background: color-mix(
-    in srgb,
-    var(--zen-primary-color) 24%,
-    light-dark(rgb(242, 242, 242), rgb(18, 18, 20))
+  background: light-dark(
+    color-mix(in srgb, var(--zen-theme-shaded, var(--zen-primary-color)) 55%, var(--zen-theme-tinted-light, white)),
+    color-mix(in srgb, var(--zen-theme-shaded, var(--zen-primary-color)) 90%, black)
   ) !important;
   color: var(--toolbox-textcolor, var(--text-color)) !important;
 }

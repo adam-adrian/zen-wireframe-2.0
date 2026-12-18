@@ -28,12 +28,16 @@
 }
 
 :root:not([zen-little-window]) #urlbar:not([zen-inline-urlbar]):is([open], [breakout-extend]) .urlbar-background {
-  /* Zen 1.28t clamps --zen-primary-color to a mid-tone UI accent; anchor it
-     to the active light/dark surface so the expanded urlbar stays grounded. */
+  color-scheme: var(--toolbar-color-scheme);
+  /* Use Zen 1.28t's --zen-theme-shaded (actual workspace tone) instead of
+     the luminance-boosted --zen-primary-color UI accent. */
   --wf-urlbar-surface: color-mix(
     in srgb,
-    color-mix(in srgb, var(--wf-theme-primary) 82%, var(--zen-primary-color) 18%) 22%,
-    light-dark(rgb(242, 242, 242), rgb(18, 18, 20))
+    light-dark(
+      color-mix(in srgb, var(--zen-theme-shaded, var(--wf-theme-primary)) 55%, var(--zen-theme-tinted-light, white)),
+      color-mix(in srgb, var(--zen-theme-shaded, var(--wf-theme-primary)) 90%, black)
+    ) 90%,
+    var(--zen-primary-color) 10%
   );
   background: var(--wf-urlbar-surface) !important;
 }
