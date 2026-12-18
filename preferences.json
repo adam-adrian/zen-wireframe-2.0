@@ -1120,6 +1120,46 @@
   },
   {
     "type": "dropdown",
+    "property": "wireframe.statuspanel.radius_scale",
+    "label": "Corner roundness - status panel",
+    "value": "number",
+    "defaultValue": 100,
+    "options": [
+      {
+        "value": 0,
+        "label": "Squared"
+      },
+      {
+        "value": 50,
+        "label": "Tight"
+      },
+      {
+        "value": 75,
+        "label": "Subtle"
+      },
+      {
+        "value": 100,
+        "label": "Follow global"
+      },
+      {
+        "value": 125,
+        "label": "Rounded"
+      },
+      {
+        "value": 150,
+        "label": "Rounder"
+      },
+      {
+        "value": 200,
+        "label": "Extra round"
+      }
+    ]
+  },
+  {
+    "type": "separator"
+  },
+  {
+    "type": "dropdown",
     "property": "wireframe.squircle",
     "label": "Squircle exponent (corner geometry)",
     "value": "number",
@@ -1256,6 +1296,30 @@
       {
         "value": "round",
         "label": "Round"
+      }
+    ]
+  },
+  {
+    "type": "separator"
+  },
+  {
+    "type": "dropdown",
+    "property": "wireframe.statuspanel.shape",
+    "label": "Corner shape - status panel",
+    "value": "string",
+    "defaultValue": "squircle",
+    "options": [
+      {
+        "value": "squircle",
+        "label": "Squircle (follow global)"
+      },
+      {
+        "value": "round",
+        "label": "Round"
+      },
+      {
+        "value": "pill",
+        "label": "Pill"
       }
     ]
   },

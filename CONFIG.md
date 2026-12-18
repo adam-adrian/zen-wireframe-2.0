@@ -80,11 +80,13 @@ This theme implements customizable preferences using Zen Browser's preference sy
 - `wireframe.window.radius_scale` *(dropdown, default: 100)* — Corner roundness for the window border (100 = follow global)
 - `wireframe.tab.radius_scale` *(dropdown, default: 100)* — Corner roundness for tabs and folders (100 = follow global)
 - `wireframe.essen.radius_scale` *(dropdown, default: 100)* — Corner roundness for essentials (100 = follow global)
+- `wireframe.statuspanel.radius_scale` *(dropdown, default: 100)* — Corner roundness for the status panel (100 = follow global)
 - `wireframe.squircle` *(dropdown, default: 0)* — Squircle exponent, i.e. corner geometry `[0 = Zen default, 1.0 Round, 1.2 Soft, 1.5 Medium, 2.0 Squircle, 3.0 Sharp]`
 - `wireframe.webview.shape` *(dropdown, default: "squircle")* — Corner shape for the webview `[Squircle (follow global), Round]`
 - `wireframe.window.shape` *(dropdown, default: "squircle")* — Corner shape for the window border `[Squircle (follow global), Round]`
 - `wireframe.tab.shape` *(dropdown, default: "squircle")* — Corner shape for tabs and folders `[Squircle (follow global), Round, Pill]`
 - `wireframe.essen.shape` *(dropdown, default: "squircle")* — Corner shape for essentials `[Squircle (follow global), Round, Pill]`
+- `wireframe.statuspanel.shape` *(dropdown, default: "squircle")* — Corner shape for the status panel `[Squircle (follow global), Round, Pill]`
 - `wireframe.tab.borders` *(dropdown, default: "None")* — Border styling for tabs `[macOS: All, macOS: Active]`
 - `wireframe.essen.borders` *(dropdown, default: "None")* — Border styling for essentials `[macOS: All, macOS: Active]`
 

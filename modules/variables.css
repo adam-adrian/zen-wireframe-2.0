@@ -30,6 +30,7 @@
   --wf-radius-scale-tab: 1;     /* tabs, folders, new-tab button */
   --wf-radius-scale-essen: 1;   /* essentials */
   --wf-radius-scale-urlbar: 1;  /* floating URL bar */
+  --wf-radius-scale-statuspanel: 1; /* status panel */
 
   /* Hierarchy ratios (edit these to retune the default look).
      Note: small elements saturate — a tab is 46px tall so anything ≥23px is
@@ -48,6 +49,7 @@
   --na-tab-border-radius: calc(var(--wf-radius) * var(--wf-radius-ratio-tab) * var(--wf-radius-scale-tab));
   --na-essen-border-radius: calc(var(--wf-radius) * var(--wf-radius-ratio-essen) * var(--wf-radius-scale-essen));
   --na-urlbar-border-radius: calc(var(--wf-radius) * var(--wf-radius-ratio-panel) * var(--wf-radius-scale-urlbar));
+  --na-statuspanel-border-radius: calc(var(--wf-radius) * var(--wf-radius-ratio-panel) * var(--wf-radius-scale-statuspanel));
 
   /* === Corner shape (dynamic) ===
      Global geometry follows --zen-squircle-value (pref: wireframe.squircle),
@@ -62,6 +64,7 @@
   --wf-shape-tab: var(--wf-shape);     /* tabs, folders, new-tab button */
   --wf-shape-essen: var(--wf-shape);   /* essentials */
   --wf-shape-urlbar: var(--wf-shape);  /* floating URL bar */
+  --wf-shape-statuspanel: var(--wf-shape); /* status panel */
 }
 
 /* Corner roundness preference (percent → multiplier) */
@@ -114,6 +117,14 @@
 @media (-moz-pref("wireframe.urlbar.radius_scale", 150)) { :root { --wf-radius-scale-urlbar: 1.5; } }
 @media (-moz-pref("wireframe.urlbar.radius_scale", 200)) { :root { --wf-radius-scale-urlbar: 2; } }
 
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 0))   { :root { --wf-radius-scale-statuspanel: 0; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 50))  { :root { --wf-radius-scale-statuspanel: 0.5; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 75))  { :root { --wf-radius-scale-statuspanel: 0.75; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 100)) { :root { --wf-radius-scale-statuspanel: 1; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 125)) { :root { --wf-radius-scale-statuspanel: 1.25; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 150)) { :root { --wf-radius-scale-statuspanel: 1.5; } }
+@media (-moz-pref("wireframe.statuspanel.radius_scale", 200)) { :root { --wf-radius-scale-statuspanel: 2; } }
+
 /* Per-element corner shape (squircle = follow global, round = circular,
    pill = round + oversized radius for guaranteed pills) */
 @media (-moz-pref("wireframe.webview.shape", "round")) { :root { --wf-shape-webview: round; } }
@@ -123,6 +134,8 @@
 @media (-moz-pref("wireframe.essen.shape", "round")) { :root { --wf-shape-essen: round; } }
 @media (-moz-pref("wireframe.essen.shape", "pill")) { :root { --wf-shape-essen: round; } }
 @media (-moz-pref("wireframe.urlbar.shape", "round")) { :root { --wf-shape-urlbar: round; } }
+@media (-moz-pref("wireframe.statuspanel.shape", "round")) { :root { --wf-shape-statuspanel: round; } }
+@media (-moz-pref("wireframe.statuspanel.shape", "pill")) { :root { --wf-shape-statuspanel: round; } }
 
 /* Scope Zen squircle and webview radius hooks to the main browser window (and
    exclude Little Zen) so Zen Settings, About, PiP, and Mini Windows keep their
