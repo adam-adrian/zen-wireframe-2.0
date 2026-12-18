@@ -75,11 +75,8 @@
       transition: opacity var(--na-anim-duration) ease !important;
     }
 
-    :root:not([zen-little-window]):has(#zen-sidebar-top-buttons:hover) #zen-sidebar-top-buttons-customization-target>* {
-      opacity: 1 !important;
-    }
-    
-    :root:not([zen-little-window]):has(#zen-sidebar-top-buttons:hover) #nav-bar-overflow-button{
+    :root:not([zen-little-window]) #zen-sidebar-top-buttons:hover > #zen-sidebar-top-buttons-customization-target > *,
+    :root:not([zen-little-window]) #zen-sidebar-top-buttons:hover > #nav-bar-overflow-button {
       opacity: 1 !important;
     }
   }
@@ -730,10 +727,9 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
 @media (-moz-pref("wireframe.compact.sidebar.transparent")) {
   /* Single-pass frosted glass on .zen-toolbar-background while preserving Zen's
      workspace theme/gradient layers on ::before and ::after. */
-  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background {
+  :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background:not(:-moz-window-inactive) {
     background: light-dark(rgb(233 233 233 / 16%), rgb(16 16 16 / 16%)) !important;
     backdrop-filter: blur(36px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(36px) saturate(140%) !important;
     opacity: 1 !important;
   }
 
@@ -741,11 +737,11 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
      colors/gradients; attenuate them so the frosted backdrop reads through cleanly
      without losing contrast (~73% effective opacity over blur(36px)). */
   @media not (-moz-pref("zen.theme.acrylic-sidebar")) {
-    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::after {
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background:not(:-moz-window-inactive)::after {
       opacity: calc(var(--zen-background-opacity, 1) * 0.68) !important;
     }
 
-    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background::before {
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background:not(:-moz-window-inactive)::before {
       opacity: calc((1 - var(--zen-background-opacity, 1)) * 0.68) !important;
     }
   }
@@ -753,7 +749,7 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
   /* When Zen's native acrylic-sidebar is on, ::before/::after are already translucent;
      use a firmer acrylic base so it stays frosted instead of washing out. */
   @media (-moz-pref("zen.theme.acrylic-sidebar")) {
-    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background {
+    :root[zen-compact-mode="true"]:not([zen-little-window]) #navigator-toolbox .zen-toolbar-background:not(:-moz-window-inactive) {
       background: light-dark(rgb(233 233 233 / 68%), rgb(16 16 16 / 68%)) !important;
     }
   }
@@ -778,7 +774,7 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
   tab-group:not([split-view-group]):not([collapsed]) {
     border-radius: var(--na-tab-border-radius) !important;
     corner-shape: var(--wf-shape-tab) !important;
-    transition: all 0.18s ease !important;
+    transition: background-color 0.18s ease, outline-color 0.18s ease, border-radius 0.18s ease !important;
     outline: 2px solid var(--zen-toolbar-element-bg) !important;
     outline-offset: -2px !important;
   }
@@ -797,7 +793,7 @@ tab-group[split-view-group][zen-essential="true"] .tab-background {
     background: var(--zen-toolbar-element-bg) !important;
     border-radius: var(--na-tab-border-radius) !important;
     corner-shape: var(--wf-shape-tab) !important;
-    transition: all 0.18s ease !important;
+    transition: background-color 0.18s ease, outline-color 0.18s ease, border-radius 0.18s ease !important;
   }
 }
 

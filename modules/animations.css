@@ -206,7 +206,7 @@
 
   :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1 !important;
-    filter: blur(0px) saturate(1);
+    filter: none;
     transform: translateX(0) scale(1);
     transition: opacity 0.4s ease, 
                 filter 0.4s ease,
@@ -274,7 +274,7 @@
 
   :root:not([zen-little-window]) #browser #tabbrowser-tabpanels:not([zen-split-view="true"]) > .browserSidebarContainer.deck-selected:not(.zen-glance-background) {
     opacity: 1 !important;
-    filter: blur(0) contrast(1) !important;
+    filter: none !important;
     transition: opacity .25s ease,
                 filter .25s ease !important;
   }
@@ -476,11 +476,11 @@
 
 @keyframes urlbar-loading {
   0% {
-    background-position: 0% 50%;
+    transform: translateX(calc(-200% / 3));
   }
 
   100% {
-    background-position: 200% 50%;
+    transform: translateX(0%);
   }
 }
 

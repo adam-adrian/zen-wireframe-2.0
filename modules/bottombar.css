@@ -140,18 +140,25 @@
 
 /* urlbar loading */
 
+:root:not([zen-little-window]) #urlbar:not([in-page]) > .urlbar-input-container {
+  overflow: clip;
+}
+
 :root:not([zen-little-window]) #urlbar .urlbar-input-container::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 300%;
   background: linear-gradient(90deg, transparent, var(--zen-colors-tertiary));
-  border-radius: var(--na-tab-border-radius) !important;
-  background-size: 200% 100%;
-  animation: urlbar-loading 1s linear reverse infinite;
+  background-size: calc(200% / 3) 100%;
+  animation: urlbar-loading 1s linear infinite;
   animation-play-state: paused;
   opacity: 0;
   transition: opacity 0.3s;
   z-index: -1;
+  pointer-events: none;
 }
 
 /* wireframe-tab-* attributes are mirrored from the selected tab by wireframe.uc.js */

@@ -5,7 +5,6 @@
 } */
 
 /* URLBAR COLORS */
-:root:not([zen-little-window]):has(#urlbar[breakout-extend]:not([zen-inline-urlbar]) .urlbar-page-action[open]) .urlbar-background,
 :root:not([zen-little-window]) #urlbar[breakout-extend]:not([zen-inline-urlbar]) .urlbar-background,
 :root:not([zen-little-window]) #urlbar[breakout-extend]:not([zen-inline-urlbar]) #urlbar-container {
 /*   background-color: var(--zen-primary-color) !important; */
@@ -64,11 +63,10 @@
       color-mix(in srgb, var(--wf-theme-primary) 82%, var(--zen-primary-color) 18%) 65%,
       light-dark(rgba(255, 255, 255, 0.25), rgba(15, 25, 20, 0.40))
     ) !important;
-    backdrop-filter: blur(28px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(140%) !important;
+    backdrop-filter: blur(20px) saturate(140%) !important;
   }
 
-  .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row[selected] {
+  .urlbarView-body-inner .urlbarView-row[selected] {
     background-color: color-mix(in srgb, var(--zen-colors-primary) 20%, transparent) !important;
   }
 }
@@ -111,11 +109,11 @@
 }
 
 /* bottombar left icon padding */
-:root:not([zen-little-window])[zen-compact-mode="false"] #urlbar-container:not(:has(#urlbar[breakout][breakout-extend])) #identity-icon-box {
+:root:not([zen-little-window])[zen-compact-mode="false"] #urlbar-container #urlbar:not([breakout][breakout-extend]) #identity-icon-box {
   padding-inline: 6px !important;
 }
 
-:root:not([zen-little-window])[zen-compact-mode="true"] #urlbar-container:not(:has(#urlbar[breakout][breakout-extend])) #identity-icon-box {
+:root:not([zen-little-window])[zen-compact-mode="true"] #urlbar-container #urlbar:not([breakout][breakout-extend]) #identity-icon-box {
   padding-inline: 4px !important;
 }
 
@@ -175,16 +173,17 @@
 /* === TABBOX ANIMATIONS FOR URLBAR POP UP === */
 
 /* base for tabbox animations */
-:root:not([zen-little-window]) #zen-tabbox-wrapper {
-  position: relative;
-  transform: scale(1);
-  opacity: 1;
-  filter: none;
-  transition:
-    transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
-    opacity 0.25s linear,
-    filter 0.25s ease;
-  will-change: transform, opacity, filter;
+@media (-moz-pref("wireframe.urlbar-focus.effect")) {
+  :root:not([zen-little-window]) #zen-tabbox-wrapper {
+    position: relative;
+    transform: scale(1);
+    opacity: 1;
+    filter: none;
+    transition:
+      transform 0.25s cubic-bezier(0.33, 1, 0.68, 1),
+      opacity 0.25s linear,
+      filter 0.25s ease;
+  }
 }
 
 /* fast */
@@ -268,7 +267,6 @@
 /* CRT Snap */
 @media (-moz-pref("wireframe.urlbar-focus.effect","CRT Snap")){
   :root:not([zen-little-window]) #zen-tabbox-wrapper {
-    will-change: transform, opacity;
     transition:
       transform 0.22s cubic-bezier(0.33, 1, 0.68, 1),
       opacity 0.22s linear,
@@ -462,34 +460,34 @@
     }
 
     /* expanded urlbar items padding */
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar {
+    #urlbar-container #urlbar[breakout-extend] {
 /*       font-size: 1em !important; */
       height: fit-content !important;
       padding-inline: 2px !important;
       padding-block: 2px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input,
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-box {
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input,
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input-box {
       margin: 0px !important;
       padding: 0px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-container {
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input-container {
       height: fit-content !important;
       margin: 0px !important;
       padding-block: 12px !important;
       padding-inline: 17px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #identity-box,
-    #urlbar-container:has(#urlbar[breakout-extend]) #page-action-buttons,
-    #urlbar-container:has(#urlbar[breakout-extend]) #tracking-protection-icon-container,
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbar-go-button {
+    #urlbar-container #urlbar[breakout-extend] #identity-box,
+    #urlbar-container #urlbar[breakout-extend] #page-action-buttons,
+    #urlbar-container #urlbar[breakout-extend] #tracking-protection-icon-container,
+    #urlbar-container #urlbar[breakout-extend] .urlbar-go-button {
      display: none !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
+    #urlbar-container #urlbar[breakout-extend] .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
       margin-inline: 0px !important;
     }
 
@@ -499,20 +497,20 @@
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results img {
+      #urlbar-container #urlbar[breakout-extend] .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results img {
+        #urlbar-container #urlbar[breakout-extend] .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results div {
+    #urlbar-container #urlbar[breakout-extend] .urlbarView-results div {
       margin: 0px !important;
       padding-block: 2px !important;
       padding-inline: 6px !important;
@@ -540,7 +538,7 @@
       background-color: var(--na-color-text) !important;
     } */
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover {
+    .urlbarView-body-inner .urlbarView-row:hover {
       border-radius: var(--na-urlbar-border-radius) !important;
     }
 
@@ -550,21 +548,21 @@
     } */
 
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-title {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-title {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row[selected] .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row[selected] .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
@@ -586,24 +584,24 @@
       display: list-item !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .search-panel-one-offs-header {
+    .search-one-offs .search-panel-one-offs-header {
       display: none !important;
       visibility: collapse !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] {
+    .search-one-offs .searchbar-engine-one-off-item[selected] {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover {
+    .search-one-offs .searchbar-engine-one-off-item:hover {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] hbox {
+    .search-one-offs .searchbar-engine-one-off-item[selected] hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover hbox {
+    .search-one-offs .searchbar-engine-one-off-item:hover hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
@@ -713,34 +711,34 @@
     }
 
     /* expanded urlbar items padding */
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar {
+    #urlbar-container #urlbar[breakout-extend] {
 /*       font-size: 1em !important; */
       height: fit-content !important;
       padding-inline: 2px !important;
       padding-block: 2px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input,
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-box {
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input,
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input-box {
       margin: 0px !important;
       padding: 0px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-container {
+    #urlbar-container #urlbar[breakout-extend] .urlbar-input-container {
       height: fit-content !important;
       margin: 0px !important;
       padding-block: 12px !important;
       padding-inline: 17px !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) #identity-box,
-    #urlbar-container:has(#urlbar[breakout-extend]) #page-action-buttons,
-    #urlbar-container:has(#urlbar[breakout-extend]) #tracking-protection-icon-container,
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbar-go-button {
+    #urlbar-container #urlbar[breakout-extend] #identity-box,
+    #urlbar-container #urlbar[breakout-extend] #page-action-buttons,
+    #urlbar-container #urlbar[breakout-extend] #tracking-protection-icon-container,
+    #urlbar-container #urlbar[breakout-extend] .urlbar-go-button {
      display: none !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
+    #urlbar-container #urlbar[breakout-extend] .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
       margin-inline: 0px !important;
     }
 
@@ -750,20 +748,20 @@
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results img {
+      #urlbar-container #urlbar[breakout-extend] .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results img {
+        #urlbar-container #urlbar[breakout-extend] .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]) .urlbarView-results div {
+    #urlbar-container #urlbar[breakout-extend] .urlbarView-results div {
       margin: 0px !important;
       padding-block: 2px !important;
       padding-inline: 6px !important;
@@ -791,7 +789,7 @@
       background-color: var(--na-color-text) !important;
     } */
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover {
+    .urlbarView-body-inner .urlbarView-row:hover {
       border-radius: var(--na-urlbar-border-radius) !important;
     }
 
@@ -801,21 +799,21 @@
     } */
 
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-title {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-title {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row[selected] .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row[selected] .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
@@ -837,24 +835,24 @@
       display: list-item !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .search-panel-one-offs-header {
+    .search-one-offs .search-panel-one-offs-header {
       display: none !important;
       visibility: collapse !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] {
+    .search-one-offs .searchbar-engine-one-off-item[selected] {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover {
+    .search-one-offs .searchbar-engine-one-off-item:hover {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] hbox {
+    .search-one-offs .searchbar-engine-one-off-item[selected] hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover hbox {
+    .search-one-offs .searchbar-engine-one-off-item:hover hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
@@ -880,23 +878,23 @@
       border-radius: var(--na-urlbar-border-radius) !important;
     }
 
-    #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) #identity-box,
-    #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) #page-action-buttons,
-    #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) #tracking-protection-icon-container,
-    #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) .urlbar-go-button {
+    #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) #identity-box,
+    #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) #page-action-buttons,
+    #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) #tracking-protection-icon-container,
+    #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) .urlbar-go-button {
      display: none !important;
     }
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) .urlbarView-results img {
+      #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        #urlbar-container:has(#urlbar[breakout-extend]:not([zen-inline-urlbar])) .urlbarView-results img {
+        #urlbar-container #urlbar[breakout-extend]:not([zen-inline-urlbar]) .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
@@ -989,34 +987,34 @@
     }
 
     /* expanded urlbar items padding */
-    &:has(#urlbar[breakout-extend]) #urlbar {
+    #urlbar[breakout-extend] {
 /*       font-size: 1em !important; */
       height: fit-content !important;
       padding-inline: 2px !important;
       padding-block: 2px !important;
     }
 
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input,
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-box {
+    #urlbar[breakout-extend] .urlbar-input,
+    #urlbar[breakout-extend] .urlbar-input-box {
       margin: 0px !important;
       padding: 0px !important;
     }
 
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-container {
+    #urlbar[breakout-extend] .urlbar-input-container {
       height: fit-content !important;
       margin: 0px !important;
       padding-block: 12px !important;
       padding-inline: 17px !important;
     }
 
-    &:has(#urlbar[breakout-extend]) #identity-box,
-    &:has(#urlbar[breakout-extend]) #page-action-buttons,
-    &:has(#urlbar[breakout-extend]) #tracking-protection-icon-container,
-    &:has(#urlbar[breakout-extend]) .urlbar-go-button {
+    #urlbar[breakout-extend] #identity-box,
+    #urlbar[breakout-extend] #page-action-buttons,
+    #urlbar[breakout-extend] #tracking-protection-icon-container,
+    #urlbar[breakout-extend] .urlbar-go-button {
      display: none !important;
     }
 
-    &:has(#urlbar[breakout-extend]) .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
+    #urlbar[breakout-extend] .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
       margin-inline: 0px !important;
     }
 
@@ -1026,20 +1024,20 @@
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+      #urlbar[breakout-extend] .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+        #urlbar[breakout-extend] .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
     }
 
-    &:has(#urlbar[breakout-extend]) .urlbarView-results div {
+    #urlbar[breakout-extend] .urlbarView-results div {
       margin: 0px !important;
       padding-block: 2px !important;
       padding-inline: 6px !important;
@@ -1067,7 +1065,7 @@
       background-color: var(--na-color-text) !important;
     } */
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover {
+    .urlbarView-body-inner .urlbarView-row:hover {
       border-radius: var(--na-urlbar-border-radius) !important;
     }
 
@@ -1077,21 +1075,21 @@
     } */
 
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-title {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-title {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row[selected] .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row[selected] .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
@@ -1113,24 +1111,24 @@
       display: list-item !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .search-panel-one-offs-header {
+    .search-one-offs .search-panel-one-offs-header {
       display: none !important;
       visibility: collapse !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] {
+    .search-one-offs .searchbar-engine-one-off-item[selected] {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover {
+    .search-one-offs .searchbar-engine-one-off-item:hover {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] hbox {
+    .search-one-offs .searchbar-engine-one-off-item[selected] hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover hbox {
+    .search-one-offs .searchbar-engine-one-off-item:hover hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
@@ -1228,20 +1226,20 @@
     }
 
     /* expanded urlbar items padding */
-    &:has(#urlbar[breakout-extend]) #urlbar {
+    #urlbar[breakout-extend] {
 /*       font-size: 1em !important; */
       height: fit-content !important;
       padding-inline: 2px !important;
       padding-block: 2px !important;
     }
 
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input,
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-box {
+    #urlbar[breakout-extend] .urlbar-input,
+    #urlbar[breakout-extend] .urlbar-input-box {
       margin: 0px !important;
       padding: 0px !important;
     }
 
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-container {
+    #urlbar[breakout-extend] .urlbar-input-container {
       height: fit-content !important;
       margin: 0px !important;
       padding-block: 8px !important;
@@ -1249,13 +1247,13 @@
     }
 
 
-    &:has(#urlbar[breakout-extend]) #page-action-buttons,
-    &:has(#urlbar[breakout-extend]) #tracking-protection-icon-container,
-    &:has(#urlbar[breakout-extend]) .urlbar-go-button {
+    #urlbar[breakout-extend] #page-action-buttons,
+    #urlbar[breakout-extend] #tracking-protection-icon-container,
+    #urlbar[breakout-extend] .urlbar-go-button {
      display: none !important;
     }
 
-    &:has(#urlbar[breakout-extend]) .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
+    #urlbar[breakout-extend] .urlbarView-results>.urlbarView-row>.urlbarView-row-inner>.urlbarView-url {
       margin-inline: 0px !important;
     }
 
@@ -1265,20 +1263,20 @@
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+      #urlbar[breakout-extend] .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+        #urlbar[breakout-extend] .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
     }
 
-    &:has(#urlbar[breakout-extend]) .urlbarView-results div {
+    #urlbar[breakout-extend] .urlbarView-results div {
       margin: 0px !important;
       padding-block: 0px !important;
       padding-inline: 0px !important;
@@ -1306,7 +1304,7 @@
       background-color: var(--na-color-text) !important;
     } */
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover {
+    .urlbarView-body-inner .urlbarView-row:hover {
       border-radius: var(--na-urlbar-border-radius) !important;
     }
 
@@ -1316,21 +1314,21 @@
     } */
 
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-title {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-title {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row[selected] .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row[selected] .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row:hover .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row:hover .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
 
-    .urlbarView-body-inner:has(.urlbarView-row[selected]) .urlbarView-row .urlbarView-action {
+    .urlbarView-body-inner .urlbarView-row .urlbarView-action {
       border-radius: var(--na-border-radius-small) !important;
       padding-inline: 6px !important;
     }
@@ -1352,24 +1350,24 @@
       display: list-item !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .search-panel-one-offs-header {
+    .search-one-offs .search-panel-one-offs-header {
       display: none !important;
       visibility: collapse !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] {
+    .search-one-offs .searchbar-engine-one-off-item[selected] {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover {
+    .search-one-offs .searchbar-engine-one-off-item:hover {
       border-radius: var(--na-border-radius-small) !important;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item[selected] hbox {
+    .search-one-offs .searchbar-engine-one-off-item[selected] hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
-    .search-one-offs:has(.searchbar-engine-one-off-item[selected]) .searchbar-engine-one-off-item:hover hbox {
+    .search-one-offs .searchbar-engine-one-off-item:hover hbox {
       animation: slideUpAdressBar var(--na-anim-duration) ease;
     }
 
@@ -1403,12 +1401,12 @@
      display: none !important;
     } */
     
-    &:has(#urlbar[breakout-extend]) #urlbar .urlbar-input-container {
+    #urlbar[breakout-extend] .urlbar-input-container {
       padding-block: 0px !important;
       padding-inline: 8px !important;
     }
     
-    &:has(#urlbar[breakout-extend]) .urlbarView-results div {
+    #urlbar[breakout-extend] .urlbarView-results div {
       margin: 0px !important;
       padding-block: 0px !important;
       padding-inline: 0px !important;
@@ -1417,14 +1415,14 @@
 
     /* Hide/style website icons based on preferences */
     @media (-moz-pref("wireframe.urlbar.icons.hide")) {
-      &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+      #urlbar[breakout-extend] .urlbarView-results img {
         display: none !important;
       }
     }
 
     @media not (-moz-pref("wireframe.urlbar.icons.hide")) {
       @media (-moz-pref("wireframe.urlbar.icons.greyscale")) {
-        &:has(#urlbar[breakout-extend]) .urlbarView-results img {
+        #urlbar[breakout-extend] .urlbarView-results img {
           filter: grayscale(100%) !important;
         }
       }
@@ -1571,17 +1569,14 @@
     0% {
       opacity: 0;
       transform: translateX(var(--urlbar-x)) translateY(60px) scale(0.95);
-      filter: blur(2px);
     }
     60% {
       opacity: 1;
       transform: translateX(var(--urlbar-x)) translateY(-6px) scale(1.03);
-      filter: blur(0.3px);
     }
     100% {
       opacity: 1;
       transform: translateX(var(--urlbar-x)) translateY(0) scale(1);
-      filter: none;
     }
   }
 

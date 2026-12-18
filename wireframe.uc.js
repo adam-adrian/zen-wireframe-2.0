@@ -28,7 +28,12 @@
   };
   let activeUrlbarAnim = null;
   const observer = new MutationObserver(() => {
-    if (!urlbarShown() || root.hasAttribute("zen-little-window") || urlbar.hasAttribute("zen-inline-urlbar")) {
+    if (
+      !urlbarShown() ||
+      root.hasAttribute("zen-little-window") ||
+      urlbar.hasAttribute("zen-inline-urlbar") ||
+      !Services.prefs.getStringPref("wireframe.urlbar-open.effect", "")
+    ) {
       activeUrlbarAnim = null;
       root.removeAttribute("wireframe-urlbar-animating");
       return;
@@ -60,11 +65,21 @@
   // Mirror the selected tab's loading state onto :root as wireframe-tab-*. CSS used
   // :root:has(.tabbrowser-tab[selected][busy]) before, which re-matched every tab on
   // each load start/stop and tab switch.
-  const mirrored = ["busy", "pendingicon", "progress", "muted"];
+  const TAB_LOADING_PREF = "wireframe.tab-loading.animation";
+  const allTabAttrs = ["busy", "pendingicon", "progress", "muted"];
+  const getMirroredAttrs = () => {
+    const mode = Services.prefs.getStringPref(TAB_LOADING_PREF, "");
+    return mode === "loadbar" || mode === "both" ? allTabAttrs : ["busy"];
+  };
+  let mirrored = getMirroredAttrs();
   const syncTab = () => {
     const tab = gBrowser?.selectedTab;
     if (!tab) return;
-    for (const attr of mirrored) root.toggleAttribute(`wireframe-tab-${attr}`, tab.hasAttribute(attr));
+    for (const attr of mirrored) {
+      const name = `wireframe-tab-${attr}`;
+      const has = tab.hasAttribute(attr);
+      if (root.hasAttribute(name) !== has) root.toggleAttribute(name, has);
+    }
   };
   const tabObserver = new MutationObserver(syncTab);
   const onTabSelect = () => {
@@ -74,6 +89,16 @@
     tabObserver.observe(tab, { attributeFilter: mirrored });
     syncTab();
   };
+  const tabLoadingPrefObserver = {
+    observe() {
+      mirrored = getMirroredAttrs();
+      for (const attr of allTabAttrs) {
+        if (!mirrored.includes(attr)) root.removeAttribute(`wireframe-tab-${attr}`);
+      }
+      onTabSelect();
+    },
+  };
+  Services.prefs.addObserver(TAB_LOADING_PREF, tabLoadingPrefObserver);
   gBrowser.tabContainer.addEventListener("TabSelect", onTabSelect);
   onTabSelect();
 
@@ -121,11 +146,12 @@
     observer.disconnect();
     activeUrlbarAnim = null;
     window.removeEventListener("findbaropen", onFindbarOpen);
+    Services.prefs.removeObserver(TAB_LOADING_PREF, tabLoadingPrefObserver);
     tabObserver.disconnect();
     compactObserver.disconnect();
     clearTransitionFlags();
     root.removeAttribute("wireframe-urlbar-animating");
     gBrowser.tabContainer.removeEventListener("TabSelect", onTabSelect);
-    for (const attr of mirrored) root.removeAttribute(`wireframe-tab-${attr}`);
+    for (const attr of allTabAttrs) root.removeAttribute(`wireframe-tab-${attr}`);
   });
 }
