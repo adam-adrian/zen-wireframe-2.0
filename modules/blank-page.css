@@ -1,23 +1,31 @@
-@media (-moz-pref("wireframe.blank.theme", 0)) {
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+:root {
+    --na-blank-bg: rgba(30, 30, 31, 0.75);
+    --zen-logo-filter: light-dark(invert(0), invert(1) hue-rotate(180deg));
+}
+
+@media (-moz-pref("wireframe.blank.theme", 0)),
+       (-moz-pref("wireframe.blank.theme", "0")) {
     :root {
         --na-blank-bg: rgba(30, 30, 31, 0.75);
     }
 }
 
-@media (-moz-pref("wireframe.blank.theme", 1)) {
+@media (-moz-pref("wireframe.blank.theme", 1)),
+       (-moz-pref("wireframe.blank.theme", "1")) {
     :root {
         --na-blank-bg: rgba(255, 255, 255, 0.75);
     }
 }
 
-@media (-moz-pref("wireframe.blank.theme", 2)) {
+@media (-moz-pref("wireframe.blank.theme", 2)),
+       (-moz-pref("wireframe.blank.theme", "2")) {
     :root {
         --na-blank-bg: rgba(30, 30, 31, 0);
     }
 }
 
 /* === Empty-tab logo: colorable without touching the bg or PiP === */
-@-moz-document url("chrome://browser/content/browser.xhtml") {
 :root:not([zen-little-window]) .browserStack::before {
     content: "" !important;
     position: absolute !important;
@@ -45,6 +53,15 @@
     background-repeat: no-repeat !important;
     background-position: center !important;
     background-size: 150px !important;
+}
+
+/* Make the empty-tab about:blank <browser> transparent without detaching it so
+   --na-blank-bg and the underlying browser pattern show through even when
+   browser.tabs.allow_transparent_browser is off. */
+#main-window:not([zen-little-window])[zen-has-empty-tab="true"]
+  .browserSidebarContainer.deck-selected:not(:is(.zen-glance-overlay, #zen-glance-detached))
+  .browserStack > browser {
+    opacity: 0 !important;
 }
 
 /* blank logo on pseudo element */
@@ -76,23 +93,25 @@
 #main-window:not([zen-little-window])[zen-has-empty-tab="true"] .browserStack:-moz-window-inactive::before {
   opacity: 0.45 !important;
 }
-}
 
 
 /* THEME FILTERS — only affect the logo pseudo, NOT the bg or PiP */
-@media (-moz-pref("wireframe.blank.theme", 0)) {
+@media (-moz-pref("wireframe.blank.theme", 0)),
+       (-moz-pref("wireframe.blank.theme", "0")) {
     :root {
         --zen-logo-filter: invert(1) hue-rotate(180deg);
     }
 }
-@media (-moz-pref("wireframe.blank.theme", 1)) {
+@media (-moz-pref("wireframe.blank.theme", 1)),
+       (-moz-pref("wireframe.blank.theme", "1")) {
     :root {
         --zen-logo-filter: invert(0);
     }
 }
-@media (-moz-pref("wireframe.blank.theme", 2)) {
+@media (-moz-pref("wireframe.blank.theme", 2)),
+       (-moz-pref("wireframe.blank.theme", "2")) {
     :root {
-        --zen-logo-filter: invert(1);
+        --zen-logo-filter: light-dark(invert(0), invert(1));
     }
 }
 
@@ -223,4 +242,5 @@
     :root {
         --wf-blank-logo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20xmlns%3Axlink%3D%22http%3A//www.w3.org/1999/xlink%22%20version%3D%221.1%22%20x%3D%220px%22%20y%3D%220px%22%20viewBox%3D%220%200%20100%20100%22%20style%3D%22enable-background%3Anew%200%200%20100%20100%3B%22%20xml%3Aspace%3D%22preserve%22%3E%3Cg%3E%3Cg%3E%3Cpath%20d%3D%22M89.86%2C11.33c0.21-0.8-0.27-1.62-1.07-1.83c-0.8-0.21-1.62%2C0.27-1.83%2C1.07c-1.99%2C7.62-7.5%2C12.01-9.16%2C13.18%20c-0.9-0.63-1.87-1.17-2.93-1.63c2.23-1.93%2C5.38-5.34%2C6.73-10.11c0.23-0.8-0.24-1.63-1.04-1.85c-0.8-0.23-1.63%2C0.24-1.85%2C1.04%20c-1.52%2C5.36-5.87%2C8.83-7.32%2C9.85c-1.24-0.25-2.58-0.39-4.01-0.42c2.07-1.72%2C4.24-4.09%2C5.7-7.21c0.35-0.75%2C0.03-1.64-0.72-2%20c-0.75-0.35-1.64-0.03-2%2C0.72c-2.99%2C6.37-9.67%2C9.24-9.95%2C9.36c-0.11%2C0.05-0.22%2C0.11-0.31%2C0.18c-5.03%2C1.75-8.74%2C5.65-11.08%2C11.67%20c-1.12-2.91-2.63-5.52-4.66-7.61c2.45-1.86%2C7.67-6.6%2C9.71-14.42c0.21-0.8-0.27-1.62-1.07-1.83c-0.8-0.21-1.62%2C0.27-1.83%2C1.07%20c-1.99%2C7.61-7.5%2C12.01-9.16%2C13.18c-0.9-0.63-1.87-1.17-2.93-1.63c2.23-1.93%2C5.38-5.34%2C6.73-10.11c0.23-0.8-0.24-1.63-1.04-1.85%20c-0.8-0.23-1.63%2C0.24-1.85%2C1.04c-1.52%2C5.36-5.88%2C8.83-7.32%2C9.85c-1.24-0.25-2.58-0.39-4.01-0.42c2.07-1.72%2C4.24-4.09%2C5.7-7.21%20c0.35-0.75%2C0.03-1.64-0.72-1.99c-0.75-0.35-1.64-0.03-1.99%2C0.72c-2.99%2C6.37-9.67%2C9.24-9.95%2C9.36c-0.1%2C0.04-0.19%2C0.09-0.28%2C0.15%20c-12.61%2C4.28-14.25%2C20.94-14.25%2C33.92c0%2C15.01%2C2.18%2C34.96%2C21.01%2C34.96c9.82%2C0%2C15.1-5.43%2C17.92-12.74%20c3.29%2C8.46%2C9.29%2C12.74%2C17.87%2C12.74c18.83%2C0%2C21.01-19.95%2C21.01-34.96c0-10.3-1.03-22.92-7.75-29.83%20C82.6%2C23.89%2C87.82%2C19.15%2C89.86%2C11.33z%20M31.1%2C87.55c-12.29%2C0-18.01-10.16-18.01-31.96c0-21.81%2C5.72-31.96%2C18.01-31.96%20c12.46%2C0%2C18.01%2C9.86%2C18.01%2C31.96S43.56%2C87.55%2C31.1%2C87.55z%20M66.89%2C87.55c-8.4%2C0-13.7-4.71-16.22-14.4%20c-0.03-0.13-0.09-0.24-0.15-0.35c1.29-5.59%2C1.58-11.73%2C1.58-17.21c0-5.49-0.3-11.63-1.58-17.22c0.06-0.11%2C0.12-0.23%2C0.15-0.36%20c2.52-9.68%2C7.82-14.39%2C16.22-14.39c12.46%2C0%2C18.01%2C9.86%2C18.01%2C31.96S79.35%2C87.55%2C66.89%2C87.55z%22/%3E%3Cpath%20d%3D%22M73.25%2C32.49c-2.22-0.12-4.35%2C1.98-6.55%2C6.56c-2.12-4.7-4.3-7.02-6.61-6.96c-1.38%2C0.02-3.31%2C0.87-4.65%2C4.85%20c-3.18%2C9.44-1.69%2C32.48%2C10.29%2C41.82c0.27%2C0.21%2C0.6%2C0.32%2C0.92%2C0.32c0.29%2C0%2C0.58-0.08%2C0.83-0.25c10.63-7.12%2C12.95-30.89%2C10.16-41.05%20C76.72%2C34.38%2C75.24%2C32.6%2C73.25%2C32.49z%22/%3E%3Cpath%20d%3D%22M42.46%2C37.77c-0.93-3.4-2.41-5.18-4.4-5.29c-2.25-0.12-4.35%2C1.98-6.55%2C6.56c-2.1-4.67-4.27-6.96-6.57-6.96%20c-0.01%2C0-0.03%2C0-0.04%2C0c-1.38%2C0.02-3.31%2C0.87-4.65%2C4.85c-3.18%2C9.44-1.69%2C32.48%2C10.29%2C41.82c0.27%2C0.21%2C0.6%2C0.32%2C0.92%2C0.32%20c0.29%2C0%2C0.58-0.08%2C0.83-0.25C42.93%2C71.71%2C45.25%2C47.94%2C42.46%2C37.77z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
+}
 }
