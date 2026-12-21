@@ -554,13 +554,18 @@
   corner-shape: var(--wf-corner-shape) !important;
 }
 
-/* Zen draws the favicon glow (::after) under an almost opaque plate (::before);
-   Wireframe keeps the plate translucent so the whole tile shows the gradient,
-   sized to the tile so no rim peeks out at the corners. */
+/* Zen 1.28t masks the center of the favicon glow (::after) to a 2px ring and
+   covers it with a plate (::before); Wireframe clears the ring mask and keeps
+   the plate translucent so the whole tile shows the favicon gradient. */
 .zen-essentials-container > .tabbrowser-tab {
   @media -moz-pref("zen.theme.essentials-favicon-bg") {
+    &[visuallyselected] > .tab-stack > .tab-background::after {
+      mask: none !important;
+      opacity: 0.8 !important;
+    }
+
     &[visuallyselected] > .tab-stack > .tab-background::before {
-      background: rgba(0,0,0,0.2) !important;
+      background: light-dark(rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0.22)) !important;
       margin: 0 !important;
     }
   }
