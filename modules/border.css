@@ -267,6 +267,10 @@
     }
 }
 
+:root:not([zen-little-window]) #tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer:not(.zen-glance-overlay, [zen-split-dragging]) {
+    box-shadow: none !important;
+}
+
 /* WEBVIEW BORDER RADIUS */
 
 :root:not([zen-little-window]) #tabbrowser-tabbox,
@@ -330,13 +334,58 @@
         height: 34px !important;
     }
 
-    --zen-element-separation: 0px !important;
+    /* Scope 0px separation to outer chrome containers instead of :root so
+       #tabbrowser-tabbox inherits Zen's zen.theme.content-element-separation
+       for split-view gutters and splitters without hardcoding a fallback. */
+    #zen-tabbox-wrapper {
+        margin: 0 !important;
+    }
+
+    #tabbrowser-tabbox {
+        gap: 0px !important;
+    }
+
+    #navigator-toolbox,
+    #zen-appcontent-navbar-wrapper,
+    #zen-sidebar-splitter,
+    .browserContainer {
+        --zen-element-separation: 0px !important;
+    }
 
     /* With no gaps the webview hugs the window, so follow the window
        radius instead of the webview pref. */
     --zen-webview-border-radius: calc(
         var(--na-window-border-radius) * var(--zen-squircle-value)
     ) !important;
+}
+
+/* Without top outer separation in compact mode, ZenViewSplitter's overlap
+   popup opens at container.top - separation/2, clipping the pill at the top
+   frame edge. Cancel -0.5x and inset it +1x separation inside the pane. */
+:root:not([zen-little-window])[zen-compact-mode="true"]:not([customizing]) #zen-split-view-actions {
+    margin-top: calc(var(--zen-element-separation) * 1.5) !important;
+}
+
+:root:not([zen-little-window])[zen-compact-mode="true"][zen-no-padding="true"]:not([customizing]) #zen-split-view-actions {
+    /* Mirrors Zen's 8px split-view separation when :root separation is 0.1px. */
+    --zen-element-separation: 8px;
+}
+
+/* Zen's vertical splitter uses margin-left: -separation - 1px and left/top: 40%
+   on ::before, and .zen-split-view-dots uses row-gap + 1px width; align all
+   three exactly to the split gutter. */
+:root:not([zen-little-window]):not([zen-right-side="true"]) .zen-split-view-splitter[orient="vertical"] {
+    margin-left: calc(-1 * var(--zen-split-row-gap)) !important;
+}
+
+:root:not([zen-little-window]) .zen-split-view-splitter:is([orient="vertical"], [orient="horizontal"])::before {
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+:root:not([zen-little-window]) .zen-split-view-dots {
+    width: var(--zen-split-row-gap) !important;
 }
 
 /* fix for webview border radius */
@@ -377,7 +426,20 @@
 	  height: 34px !important;
 	} */
 
-    --zen-element-separation: 0px !important;
+    #zen-tabbox-wrapper {
+        margin: 0 !important;
+    }
+
+    #tabbrowser-tabbox {
+        gap: 0px !important;
+    }
+
+    #navigator-toolbox,
+    #zen-appcontent-navbar-wrapper,
+    #zen-sidebar-splitter,
+    .browserContainer {
+        --zen-element-separation: 0px !important;
+    }
 
     @media not (-moz-pref("wireframe.urlbar.position.top")) {
         #zen-tabbox-wrapper,
@@ -598,8 +660,29 @@
 /* === NO GAPS === */
 
 @media (-moz-pref("wireframe.nogaps.enabled")){
-    :root:not([zen-little-window])[zen-single-toolbar="true"]{
-        --zen-element-separation: 0px !important;
+    :root:not([zen-little-window])[zen-single-toolbar="true"]:not([customizing]) {
+        & #zen-tabbox-wrapper {
+            margin: 0 !important;
+        }
+
+        & #tabbrowser-tabbox {
+            gap: 0px !important;
+        }
+
+        & #navigator-toolbox,
+        & #zen-appcontent-navbar-wrapper,
+        & #zen-sidebar-splitter,
+        & .browserContainer {
+            --zen-element-separation: 0px !important;
+        }
+    }
+
+    :root:not([zen-little-window])[zen-single-toolbar="true"]:not([customizing]) #zen-split-view-actions {
+        margin-top: calc(var(--zen-element-separation) * 1.5) !important;
+    }
+
+    :root:not([zen-little-window])[zen-single-toolbar="true"][zen-no-padding="true"]:not([customizing]) #zen-split-view-actions {
+        --zen-element-separation: 8px;
     }
     
     :root:not([zen-little-window])[zen-single-toolbar="true"]:not([zen-right-side="true"]):not([zen-compact-mode="true"]){
